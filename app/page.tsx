@@ -106,9 +106,9 @@ const PROJECTS: Project[] = [
   },
   {
     tag: "Plateforme multi-boutiques",
-    title: "FrenchyCali — LaCentral 31, IDF & CaliDelivery",
+    title: "Trois enseignes, un socle unique",
     pitch:
-      "Trois enseignes, un seul socle : hub de choix d’univers, catalogues et identités visuelles distincts, compte client unifié, et un back-office central pour piloter commandes, staff et logistique par zone. Meet-up / livraison en local (Toulouse & Île-de-France), colis & crypto sur CaliDelivery.",
+      "Regroupement de trois vitrines distinctes (marques et zones différentes) dans une même plateforme. Le client choisit son univers, y est renvoyé à chaque visite, et peut en changer sans recréer de compte. Meet-up et livraison en local sur deux verticales, colis et crypto sur la troisième — un seul back-office pour tout piloter.",
     stack: [
       "Next.js",
       "PostgreSQL",
@@ -125,13 +125,13 @@ const PROJECTS: Project[] = [
       {
         group: "Architecture multi-sites",
         items: [
-          "Splash + hub « Choisis ta boutique » (LaCentral 31, LaCentral IDF, CaliDelivery)",
-          "Identité visuelle et thème propres à chaque enseigne (gold Cali / néon delivery)",
-          "Routage dédié : /caliboyz31 · /caliboyz94 · /calidelivery",
-          "Catalogue filtré par shop (visibilité produit exclusive ou croisée)",
+          "Hub d’entrée : choix d’univers parmi trois enseignes",
+          "Identité visuelle et thème propres à chaque boutique",
+          "Routage dédié (une URL / un univers par marque)",
+          "Catalogue filtré par shop (visibilité exclusive ou croisée)",
           "Compte client unique : une auth, accès à toutes les enseignes liées",
           "Commandes, fils et stats tagués par boutique",
-          "Back-office central, scoped par enseigne ou vue globale",
+          "Back-office central, filtré par enseigne ou vue globale",
         ],
       },
       {
@@ -150,8 +150,8 @@ const PROJECTS: Project[] = [
           "Auth par clé secrète ou biométrie (WebAuthn)",
           "Catalogue, variantes, stock, badges, médias",
           "Panier, codes promo, fidélité",
-          "Checkout : meet-up, livraison domicile, ou colis (CaliDelivery)",
-          "Paiement crypto (NOWPayments / XMR) sur le flux colis",
+          "Checkout : meet-up, livraison domicile, ou colis selon l’enseigne",
+          "Paiement crypto sur le flux colis",
           "Suivi de commande + messagerie client ↔ vendeur",
           "Notes vocales, pièces jointes, push + cloche in-app",
           "Chat communautaire entre membres",
@@ -166,7 +166,7 @@ const PROJECTS: Project[] = [
           "Récupération de compte (clé perdue) + rétablissement admin",
           "Onboarding staff par invitation",
           "Captcha / protections anti-abus",
-          "Journal des connexions : IP, géoloc ville/région (ip-api), appareil, déconnexion",
+          "Journal des connexions : IP, géoloc ville/région, appareil, déconnexion",
         ],
       },
       {
