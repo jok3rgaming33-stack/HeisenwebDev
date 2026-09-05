@@ -51,7 +51,7 @@ export function SiteNav() {
           <HashLink
             key={item.href}
             href={item.href}
-            className="text-[13px] font-medium text-slate-400 transition-colors hover:text-white"
+            className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#9a9178] transition-colors hover:text-[#e4d7b0]"
           >
             {item.label}
           </HashLink>

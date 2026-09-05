@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Cinzel, Source_Sans_3, JetBrains_Mono, Caveat } from "next/font/google";
 import { SiteInteractive } from "@/components/site-interactive";
 import "./globals.css";
 
-const display = Syne({
+const display = Cinzel({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800", "900"],
 });
 
-const body = DM_Sans({
+const body = Source_Sans_3({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -19,6 +19,12 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
+});
+
+const script = Caveat({
+  variable: "--font-script",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -44,9 +50,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="fr"
-      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} ${mono.variable} ${script.variable} h-full antialiased`}
     >
-      <body className="noise min-h-screen bg-[#05070d] text-[#eef2ff]">
+      <body className="noise min-h-screen bg-[#0b0c09] text-[#e6dcc4]">
         <SiteInteractive>{children}</SiteInteractive>
       </body>
     </html>

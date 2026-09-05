@@ -1,6 +1,7 @@
 import { OpenChatButton } from "@/components/open-chat-button";
 import { DiscoverProject, type ProjectDemo } from "@/components/discover-project";
 import { HashLink, LogoLink, SiteNav } from "@/components/site-nav";
+import { BrandWordmark, PeriodicH } from "@/components/brand-mark";
 
 const CONTACT_EMAIL = "heisenweb33@protonmail.com";
 
@@ -248,7 +249,7 @@ const PROJECTS: Project[] = [
     pitch:
       "Plateforme de vente complète pensée pour un usage réel : clients anonymes par clé secrète, commandes multi-modes, messagerie, fidélité, paiements crypto, et un panel admin ultra-dense pour piloter l'activité au quotidien.",
     stack: ["Next.js", "PostgreSQL", "Drizzle", "WebAuthn", "PWA", "Web Push", "Monero / NOWPayments"],
-    accent: "#8ec5ff",
+    accent: "#c8c48a",
     features: [
       {
         group: "Espace client",
@@ -325,19 +326,23 @@ const PROJECTS: Project[] = [
 
 const SKILLS = [
   {
-    title: "Front-end",
+    title: "Développement web",
+    icon: "</>",
     items: ["Interfaces React / Next.js", "Design system & responsive", "Animations & micro-interactions", "Accessibilité & perf"],
   },
   {
-    title: "Back-end",
+    title: "Applications",
+    icon: "▣",
     items: ["API & logique métier", "PostgreSQL / ORM", "Auth & sessions sécurisées", "Fichiers, push, cron"],
   },
   {
-    title: "Produit",
+    title: "Performance",
+    icon: "▦",
     items: ["Architecture simple & scalable", "Admin opérationnel", "Paiements & messagerie", "Mise en prod Vercel"],
   },
   {
-    title: "Livraison",
+    title: "Sécurité",
+    icon: "▣",
     items: ["Délais tenus", "Code maintenable", "Docs & handoff", "Support post-lancement"],
   },
 ];
@@ -357,70 +362,75 @@ export default function Home() {
       <div className="mesh" aria-hidden="true" />
       <div className="grid-overlay" aria-hidden="true" />
 
-      <div className="relative z-10 min-h-screen text-[#eef2ff]">
-        {/* Nav — CTA Discutons + Install gérés par SiteInteractive (overlay droite) */}
-        <header className="site-nav fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#05070d]/85 backdrop-blur-xl">
+      <div className="relative z-10 min-h-screen text-[#e6dcc4]">
+        <header className="site-nav fixed inset-x-0 top-0 z-50 border-b border-[#e4d7b0]/10 bg-[#0b0c09]/88 backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:h-[4.25rem] sm:px-8">
             <LogoLink>
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#8ec5ff] to-[#5ba8f5] text-[11px] font-black tracking-tighter text-[#0a0f18] shadow-[0_0_24px_rgba(142,197,255,0.35)]">
-                HW
-              </span>
-              <span className="font-display text-[15px] font-semibold tracking-tight">
-                HeisenWeb
-              </span>
+              <BrandWordmark size="sm" />
             </LogoLink>
 
             <SiteNav />
 
-            {/* Espace réservé aux boutons flottants (Installer + Discutons) */}
             <div className="w-[9.5rem] shrink-0 sm:w-[13.5rem]" aria-hidden="true" />
           </div>
         </header>
 
         <main id="top">
-          {/* Hero */}
-          <section className="relative px-5 pb-20 pt-28 sm:px-8 sm:pb-28 sm:pt-36">
-            <div className="mx-auto max-w-6xl">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-slate-400">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#8ec5ff]" />
-                Développeur full-stack · France
-              </div>
+          {/* Hero — visuel labo */}
+          <section className="relative min-h-[88vh] overflow-hidden px-5 pb-16 pt-24 sm:px-8 sm:pb-20 sm:pt-28">
+            <img
+              src="/images/heisenweb-poster.jpg"
+              alt=""
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_20%] opacity-[0.42]"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b0c09] via-[#0b0c09]/80 to-[#0b0c09]/35"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0c09] via-transparent to-[#0b0c09]/50"
+              aria-hidden="true"
+            />
 
-              <h1 className="font-display max-w-4xl text-[clamp(2.5rem,7vw,5.25rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-white">
-                Des produits web
-                <br />
-                <span className="bg-gradient-to-r from-[#8ec5ff] via-[#b8dcff] to-[#d4a574] bg-clip-text text-transparent">
-                  solides & élégants.
-                </span>
-              </h1>
+            <div className="relative mx-auto max-w-6xl">
+              <BrandWordmark size="lg" />
 
-              <p className="mt-7 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
-                Je conçois et développe des applications sur mesure — boutiques, back-offices,
-                messagerie, paiements, PWA — pour des équipes qui veulent un outil pro, pas un
-                bricolage.
+              <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.42em] text-[#c8c48a] sm:text-xs">
+                Web solutions
+              </p>
+              <p className="mt-2 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#c43c2c] sm:text-[11px]">
+                <span className="h-px w-8 bg-[#c43c2c]" />
+                I am the one who codes
+                <span className="h-px w-8 bg-[#c43c2c]" />
+              </p>
+
+              <p className="font-script mt-8 max-w-md text-3xl leading-tight text-[#c8c48a] sm:text-4xl">
+                Chemistry. Code. Control.
+              </p>
+
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#c4b896] sm:text-lg">
+                Applications sur mesure — boutiques, back-offices, messagerie, paiements, PWA —
+                pour des équipes qui veulent un outil qui tourne, pas un bricolage.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
                 <HashLink
                   href="#travail"
-                  className="btn-glow rounded-full bg-[#8ec5ff] px-6 py-3.5 text-sm font-bold text-[#0a0f18] transition-transform hover:scale-[1.02]"
+                  className="btn-glow rounded-sm bg-[#c43c2c] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#f4ead0] transition-transform hover:scale-[1.02]"
                 >
                   Voir les réalisations
                 </HashLink>
-                <OpenChatButton className="rounded-full border border-white/15 bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/[0.06]">
+                <OpenChatButton className="rounded-sm border border-[#e4d7b0]/25 bg-transparent px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#e6dcc4] transition-colors hover:border-[#e4d7b0]/50">
                   Me contacter
                 </OpenChatButton>
               </div>
 
-              <div className="mt-16 grid max-w-2xl grid-cols-3 gap-4 border-t border-white/[0.06] pt-8 sm:gap-8">
-                {[
-                  { k: "Full-stack", v: "Front → prod" },
-                  { k: "Sur mesure", v: "Pas de template" },
-                  { k: "Propre", v: "Code maintenable" },
-                ].map((s) => (
-                  <div key={s.k}>
-                    <p className="font-display text-sm font-semibold text-white sm:text-base">{s.k}</p>
-                    <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">{s.v}</p>
+              <div className="mt-16 grid max-w-3xl grid-cols-2 gap-px border border-[#e4d7b0]/15 bg-[#e4d7b0]/15 sm:grid-cols-4">
+                {SKILLS.map((s) => (
+                  <div key={s.title} className="bg-[#0b0c09]/80 px-3 py-4 text-center sm:px-4">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#c8c48a]">
+                      {s.title}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -436,7 +446,7 @@ export default function Home() {
                     key={`${t}-${i}`}
                     className="shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-slate-500"
                   >
-                    <span className="mr-10 text-[#8ec5ff]/45">✦</span>
+                    <span className="mr-10 text-[#c8c48a]/50">✦</span>
                     {t}
                   </span>
                 ))}
@@ -448,7 +458,7 @@ export default function Home() {
           <section className="px-5 py-20 sm:px-8 sm:py-28">
             <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
               <div>
-                <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8ec5ff]">
+                <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
                   À propos
                 </p>
                 <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -481,7 +491,7 @@ export default function Home() {
             <div className="mx-auto max-w-6xl">
               <div className="mb-5 flex flex-col gap-1 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8ec5ff]">
+                  <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
                     Réalisations
                   </p>
                   <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -499,7 +509,7 @@ export default function Home() {
                   return (
                     <article
                       key={p.title}
-                      className="card-shine relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0b0f18] px-4 py-3.5 sm:px-5 sm:py-4"
+                      className="card-shine relative overflow-hidden rounded-sm border border-[#e4d7b0]/12 bg-[#12140f] px-4 py-3.5 sm:px-5 sm:py-4"
                     >
                       {/* En-tête : une seule colonne, stack sous le pitch */}
                       <header className="relative border-b border-white/[0.06] pb-2.5">
@@ -606,7 +616,7 @@ export default function Home() {
             className="scroll-mt-24 border-t border-white/[0.06] px-5 py-20 sm:px-8 sm:py-28"
           >
             <div className="mx-auto max-w-6xl">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8ec5ff]">
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
                 Compétences
               </p>
               <h2 className="font-display mb-12 max-w-lg text-3xl font-bold tracking-tight text-white sm:mb-16 sm:text-4xl">
@@ -618,13 +628,16 @@ export default function Home() {
                 {SKILLS.map((block) => (
                   <div
                     key={block.title}
-                    className="rounded-3xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-transparent p-6"
+                    className="rounded-sm border border-[#e4d7b0]/12 bg-[#12140f] p-6"
                   >
-                    <h3 className="font-display mb-4 text-lg font-bold text-white">{block.title}</h3>
+                    <p className="mb-1 font-mono text-[10px] text-[#c8c48a]">{block.icon}</p>
+                    <h3 className="font-display mb-4 text-lg font-bold uppercase tracking-wide text-[#e4d7b0]">
+                      {block.title}
+                    </h3>
                     <ul className="space-y-2.5">
                       {block.items.map((item) => (
                         <li key={item} className="flex items-start gap-2 text-sm text-slate-400">
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8ec5ff]" />
+                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#c8c48a]" />
                           {item}
                         </li>
                       ))}
@@ -638,20 +651,20 @@ export default function Home() {
           {/* Method */}
           <section id="methode" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
             <div className="mx-auto max-w-6xl">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8ec5ff]">
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
                 Méthode
               </p>
               <h2 className="font-display mb-12 text-3xl font-bold tracking-tight text-white sm:mb-16 sm:text-4xl">
                 Simple. Cadré. Efficace.
               </h2>
 
-              <div className="grid gap-px overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.06] sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-px overflow-hidden rounded-sm border border-[#e4d7b0]/15 bg-[#e4d7b0]/15 sm:grid-cols-2 lg:grid-cols-4">
                 {STEPS.map((step) => (
                   <div
                     key={step.n}
-                    className="bg-[#05070d] p-6 transition-colors hover:bg-[#0b0f18] sm:p-8"
+                    className="bg-[#0b0c09] p-6 transition-colors hover:bg-[#12140f] sm:p-8"
                   >
-                    <span className="font-mono text-xs text-[#8ec5ff]">{step.n}</span>
+                    <span className="font-mono text-xs text-[#c43c2c]">{step.n}</span>
                     <h3 className="font-display mt-3 text-xl font-bold text-white">{step.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-500">{step.text}</p>
                   </div>
@@ -663,9 +676,9 @@ export default function Home() {
           {/* Contact CTA */}
           <section id="contact" className="scroll-mt-24 px-5 pb-24 sm:px-8 sm:pb-32">
             <div className="mx-auto max-w-6xl">
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b0f18] px-6 py-14 sm:px-12 sm:py-20">
+              <div className="relative overflow-hidden rounded-sm border border-[#e4d7b0]/15 bg-[#12140f] px-6 py-14 sm:px-12 sm:py-20">
                 <div
-                  className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-[#8ec5ff]/15 blur-3xl"
+                  className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-[#9aaa62]/15 blur-3xl"
                   aria-hidden="true"
                 />
                 <div
@@ -674,7 +687,7 @@ export default function Home() {
                 />
 
                 <div className="relative mx-auto max-w-2xl text-center">
-                  <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8ec5ff]">
+                  <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
                     Contact
                   </p>
                   <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
@@ -686,7 +699,7 @@ export default function Home() {
                   </p>
 
                   <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <OpenChatButton className="btn-glow inline-flex w-full items-center justify-center rounded-full bg-[#8ec5ff] px-8 py-4 text-sm font-bold text-[#0a0f18] sm:w-auto">
+                    <OpenChatButton className="btn-glow inline-flex w-full items-center justify-center rounded-sm bg-[#c43c2c] px-8 py-4 text-xs font-bold uppercase tracking-[0.16em] text-[#f4ead0] sm:w-auto">
                       Ouvrir le chat
                     </OpenChatButton>
                     <a
@@ -705,11 +718,11 @@ export default function Home() {
         <footer className="border-t border-white/[0.06] px-5 py-8 sm:px-8">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#8ec5ff] to-[#5ba8f5] text-[10px] font-black text-[#0a0f18]">
-                HW
+              <PeriodicH size="sm" />
+              <span className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#e4d7b0]">
+                eisenweb
               </span>
-              <span className="font-display text-sm font-semibold">HeisenWeb</span>
-              <span className="text-xs text-slate-600">© {year}</span>
+              <span className="text-xs text-[#6e6854]">© {year}</span>
             </div>
             <p className="text-center text-xs text-slate-600 sm:text-right">
               Conception & développement web full-stack

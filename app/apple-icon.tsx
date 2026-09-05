@@ -13,13 +13,15 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #8ec5ff 0%, #5ba8f5 100%)",
-          color: "#0a0f18",
-          fontSize: 72,
-          fontWeight: 900,
+          background: "#0b0c09",
+          color: "#e4d7b0",
+          fontSize: 92,
+          fontWeight: 700,
+          fontFamily: "Georgia, serif",
+          border: "6px solid #e4d7b0",
         }}
       >
-        HW
+        H
       </div>
     ),
     { ...size },

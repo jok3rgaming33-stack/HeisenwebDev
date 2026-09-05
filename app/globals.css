@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
-/* Palette : encre + bleu glacier + bronze doux (plus pro / moins fluo) */
+/* Identité visuel Heisenweb — labo, papier grainé, Br 35 */
 :root {
-  --bg: #05070d;
-  --bg-elevated: #0b0f18;
-  --fg: #eef2ff;
-  --muted: #94a3b8;
-  --line: rgba(148, 163, 184, 0.12);
-  --accent: #8ec5ff;
-  --accent-strong: #5ba8f5;
-  --accent-dim: rgba(142, 197, 255, 0.12);
-  --accent-glow: rgba(142, 197, 255, 0.3);
-  --bronze: #d4a574;
-  --bronze-dim: rgba(212, 165, 116, 0.15);
+  --bg: #0b0c09;
+  --bg-elevated: #12140f;
+  --fg: #e6dcc4;
+  --muted: #9a9178;
+  --line: rgba(228, 215, 176, 0.14);
+  --accent: #c8c48a;
+  --accent-strong: #9aaa62;
+  --accent-dim: rgba(200, 196, 138, 0.14);
+  --accent-glow: rgba(154, 170, 98, 0.28);
+  --red: #c43c2c;
+  --red-dim: rgba(196, 60, 44, 0.18);
+  --bronze: #c8c48a;
 }
 
 @theme inline {
@@ -21,6 +22,7 @@
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
+  --font-script: var(--font-script);
 }
 
 * {
@@ -40,16 +42,20 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-display), Georgia, serif;
 }
 
 .font-mono {
   font-family: var(--font-mono), ui-monospace, monospace;
 }
 
+.font-script {
+  font-family: var(--font-script), Georgia, serif;
+}
+
 ::selection {
-  background: var(--accent);
-  color: #0a0f18;
+  background: var(--red);
+  color: #f4ead0;
 }
 
 .mesh {
@@ -58,9 +64,8 @@ body {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(142, 197, 255, 0.16), transparent 55%),
-    radial-gradient(ellipse 55% 40% at 90% 5%, rgba(212, 165, 116, 0.1), transparent 50%),
-    radial-gradient(ellipse 50% 45% at 50% 105%, rgba(91, 168, 245, 0.08), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 20% 10%, rgba(90, 110, 50, 0.22), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(196, 60, 44, 0.08), transparent 50%),
     var(--bg);
 }
 
@@ -69,11 +74,9 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
 }
 
 .noise::after {
@@ -82,8 +85,8 @@ body {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @keyframes marquee {
@@ -114,7 +117,7 @@ body {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background: linear-gradient(120deg, var(--accent), var(--bronze), var(--accent));
+  background: var(--red);
   z-index: -1;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -122,7 +125,7 @@ body {
 }
 
 .btn-glow:hover::before {
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
 .card-shine {
@@ -137,9 +140,7 @@ body {
   background: linear-gradient(
     105deg,
     transparent 40%,
-    rgba(255, 255, 255, 0.03) 45%,
-    rgba(255, 255, 255, 0.07) 50%,
-    rgba(255, 255, 255, 0.03) 55%,
+    rgba(228, 215, 176, 0.04) 50%,
     transparent 60%
   );
   transform: translateX(-100%);
@@ -154,14 +155,14 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070a12;
+  background: #0a0b08;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #2a2c22;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #3d4030;
 }
 
 a {
@@ -169,7 +170,6 @@ a {
   text-decoration: none;
 }
 
-/* Chat modal */
 .chat-backdrop {
   animation: fade-in 0.2s ease both;
 }

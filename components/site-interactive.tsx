@@ -252,7 +252,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => void handleInstall()}
-              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-[#0b0f18]/90 px-3 py-1.5 text-[11px] font-semibold text-slate-200 backdrop-blur-md transition-colors hover:border-[#8ec5ff]/40 hover:text-white sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-[#12140f]/90 px-3 py-1.5 text-[11px] font-semibold text-slate-200 backdrop-blur-md transition-colors hover:border-[#c43c2c]/40 hover:text-white sm:inline-flex"
               title="Installer en application"
             >
               <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -269,7 +269,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => void handleInstall()}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#0b0f18]/90 text-slate-200 backdrop-blur-md hover:border-[#8ec5ff]/40 sm:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#12140f]/90 text-slate-200 backdrop-blur-md hover:border-[#c43c2c]/40 sm:hidden"
               aria-label="Installer en application"
               title="Installer en application"
             >
@@ -286,7 +286,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={openChat}
-              className="btn-glow rounded-full bg-[#8ec5ff] px-4 py-2 text-[12px] font-bold tracking-wide text-[#0a0f18] transition-transform hover:scale-[1.02] sm:px-5 sm:text-[13px]"
+              className="btn-glow rounded-full bg-[#c43c2c] px-4 py-2 text-[12px] font-bold tracking-wide text-[#f4ead0] transition-transform hover:scale-[1.02] sm:px-5 sm:text-[13px]"
             >
               Discutons
             </button>
@@ -295,11 +295,11 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
       </div>
 
       {installHint && (
-        <div className="fixed bottom-4 left-1/2 z-[70] w-[min(92vw,28rem)] -translate-x-1/2 rounded-2xl border border-[#8ec5ff]/25 bg-[#0b0f18] px-4 py-3 text-center text-xs text-slate-300 shadow-2xl">
+        <div className="fixed bottom-4 left-1/2 z-[70] w-[min(92vw,28rem)] -translate-x-1/2 rounded-2xl border border-[#c43c2c]/25 bg-[#12140f] px-4 py-3 text-center text-xs text-slate-300 shadow-2xl">
           {installHint}
           <button
             type="button"
-            className="mt-2 block w-full text-[11px] font-semibold text-[#8ec5ff]"
+            className="mt-2 block w-full text-[11px] font-semibold text-[#c43c2c]"
             onClick={() => setInstallHint(null)}
           >
             Fermer
@@ -318,15 +318,17 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
             if (e.target === e.currentTarget) closeChat();
           }}
         >
-          <div className="chat-panel flex h-[min(88vh,640px)] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b0f18] shadow-2xl">
+          <div className="chat-panel flex h-[min(88vh,640px)] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#12140f] shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3.5">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#8ec5ff] to-[#5ba8f5] text-[11px] font-black text-[#0a0f18]">
-                  HW
+                <span className="flex h-10 w-10 items-center justify-center border border-[#e4d7b0] font-serif text-lg font-bold text-[#e4d7b0]">
+                  H
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-white">HeisenWeb</p>
+                  <p className="font-display text-sm font-bold uppercase tracking-wide text-[#e4d7b0]">
+                    Heisenweb
+                  </p>
                   <p className="text-[11px] text-slate-500">Réponse sous 24–48 h · chat + mail</p>
                 </div>
               </div>
@@ -341,7 +343,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* Notif banner */}
-            <div className="border-b border-white/[0.06] bg-[#8ec5ff]/[0.06] px-4 py-3">
+            <div className="border-b border-white/[0.06] bg-[#c43c2c]/[0.06] px-4 py-3">
               <div className="flex items-start gap-3">
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold text-[#cfe8ff]">Notifications</p>
@@ -360,7 +362,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
                     type="button"
                     disabled={notifBusy || notifStatus === "denied"}
                     onClick={() => void enableNotifications()}
-                    className="shrink-0 rounded-full bg-[#8ec5ff] px-3 py-1.5 text-[11px] font-bold text-[#0a0f18] disabled:opacity-40"
+                    className="shrink-0 rounded-full bg-[#c43c2c] px-3 py-1.5 text-[11px] font-bold text-[#f4ead0] disabled:opacity-40"
                   >
                     {notifBusy ? "…" : "Activer"}
                   </button>
@@ -378,7 +380,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed ${
                       m.from === "user"
-                        ? "rounded-br-md bg-[#8ec5ff] text-[#0a0f18]"
+                        ? "rounded-br-md bg-[#c43c2c] text-[#f4ead0]"
                         : "rounded-bl-md border border-white/[0.07] bg-white/[0.04] text-slate-200"
                     }`}
                   >
@@ -395,7 +397,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Votre nom (optionnel)"
-                className="mb-2 w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white outline-none placeholder:text-slate-600 focus:border-[#8ec5ff]/40"
+                className="mb-2 w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white outline-none placeholder:text-slate-600 focus:border-[#c43c2c]/40"
               />
               <div className="flex gap-2">
                 <input
@@ -409,13 +411,13 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
                     }
                   }}
                   placeholder="Votre message…"
-                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-600 focus:border-[#8ec5ff]/40"
+                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-600 focus:border-[#c43c2c]/40"
                 />
                 <button
                   type="button"
                   disabled={!input.trim() || sending}
                   onClick={() => void sendMessage()}
-                  className="rounded-xl bg-[#8ec5ff] px-4 text-sm font-bold text-[#0a0f18] disabled:opacity-40"
+                  className="rounded-xl bg-[#c43c2c] px-4 text-sm font-bold text-[#f4ead0] disabled:opacity-40"
                 >
                   Envoyer
                 </button>

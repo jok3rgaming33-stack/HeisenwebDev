@@ -13,26 +13,25 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0b0f18",
+          background: "#0b0c09",
           borderRadius: 96,
         }}
       >
         <div
           style={{
-            width: 400,
-            height: 400,
-            borderRadius: 80,
-            background: "linear-gradient(135deg, #8ec5ff 0%, #5ba8f5 100%)",
+            width: 380,
+            height: 380,
+            border: "8px solid #e4d7b0",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#0a0f18",
-            fontSize: 160,
-            fontWeight: 900,
-            letterSpacing: -4,
+            color: "#e4d7b0",
+            fontSize: 220,
+            fontWeight: 700,
+            fontFamily: "Georgia, serif",
           }}
         >
-          HW
+          H
         </div>
       </div>
     ),
