@@ -105,6 +105,65 @@ const PROJECTS: Project[] = [
     ],
   },
   {
+    tag: "Circuit court · Gironde",
+    title: "MonProducteur33 — de la ferme au hangar",
+    pitch:
+      "Mise en relation habitants / producteurs : on commande en ligne, on récupère à la ferme. Pas de tournée, pas de livraison. Le producteur fixe son prix net ; 10 % pour l’outil, déjà inclus. Paiement en ligne ou au hangar, remise par QR.",
+    stack: ["Next.js", "TypeScript", "Leaflet", "QR Code", "PWA", "Vercel"],
+    accent: "#7a9a4a",
+    demo: {
+      siteUrl: "https://la-ferme-chez-vous-33.vercel.app",
+      adminUrl: "https://la-ferme-chez-vous-33.vercel.app/admin",
+      adminUser: "admin@demo.fr",
+      adminPassword: "demo",
+    },
+    features: [
+      {
+        group: "Vitrine & découverte",
+        items: [
+          "Landing circuit court (hero, valeurs, rayons)",
+          "Annuaire de producteurs avec fiches ferme",
+          "Carte interactive (Leaflet) : fermes près de chez soi",
+          "Filtres par type de produit (légumes, viandes, vins…)",
+          "Page vins dédiée",
+          "Guide « Comment ça marche »",
+        ],
+      },
+      {
+        group: "Commande & retrait",
+        items: [
+          "Panier multi-fermes",
+          "Créneau de retrait par producteur",
+          "Paiement en ligne (A) ou à la ferme (B)",
+          "Prix public = net producteur + 10 % plateforme",
+          "Cagnotte / fidélité à la charge de la plateforme, jamais du producteur",
+          "Page retrait par token + QR client",
+          "Compte habitant (commandes, historique)",
+        ],
+      },
+      {
+        group: "Espace producteur",
+        items: [
+          "Dashboard ferme (commandes, net dû)",
+          "Le producteur fixe son prix net",
+          "Catalogue : ajout / édition produits, anti-gaspi",
+          "Scan QR au hangar (pas de feuille papier)",
+          "Statuts de remise (handover) en un scan",
+        ],
+      },
+      {
+        group: "Pilotage",
+        items: [
+          "Admin : volume, versé aux fermes, commission 10 %",
+          "Comptabilité A (plateforme encaisse) / B (ferme encaisse)",
+          "Liste producteurs, zones, créneaux",
+          "Recettes girondines liées aux fermes (« cuisiner local »)",
+          "Comptes démo habitant / producteur / admin",
+        ],
+      },
+    ],
+  },
+  {
     tag: "Plateforme multi-boutiques",
     title: "Trois enseignes, un socle unique",
     pitch:
@@ -430,7 +489,7 @@ export default function Home() {
                   </h2>
                 </div>
                 <p className="max-w-xs text-xs text-slate-500 sm:text-right">
-                  Trois projets distincts — détail fonctionnel.
+                  Quatre projets distincts — détail fonctionnel.
                 </p>
               </div>
 
@@ -478,6 +537,18 @@ export default function Home() {
                             </li>
                           ))}
                         </ul>
+                        {p.demo?.siteUrl && (
+                          <a
+                            href={p.demo.siteUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold transition-colors hover:underline"
+                            style={{ color: p.accent }}
+                          >
+                            Voir le site
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
                       </header>
 
                       {/*
