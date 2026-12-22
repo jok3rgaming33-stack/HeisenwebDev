@@ -769,13 +769,13 @@ export default function Home() {
                     Un projet en tête&nbsp;?
                   </h2>
                   <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-slate-400 sm:text-base">
-                    Ouvrez le chat pour décrire votre besoin, activez les notifications, ou
-                    écrivez-moi directement.
+                    Décrivez votre besoin en deux minutes avec le formulaire, ou écrivez-moi
+                    directement.
                   </p>
 
                   <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
                     <OpenChatButton className="btn-glow inline-flex w-full items-center justify-center rounded-sm bg-[#c43c2c] px-8 py-4 text-xs font-bold uppercase tracking-[0.16em] text-[#f4ead0] sm:w-auto">
-                      Ouvrir le chat
+                      Écrire un message
                     </OpenChatButton>
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}

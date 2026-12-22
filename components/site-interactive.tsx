@@ -1,41 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { ContactForm } from "@/components/contact-form";
 
 const CONTACT_EMAIL = "contact@heisenweb.fr";
-
-type ChatMsg = {
-  id: string;
-  from: "bot" | "user";
-  text: string;
-  at: number;
-};
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-function uid() {
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-}
-
 export function SiteInteractive({ children }: { children: React.ReactNode }) {
   const [chatOpen, setChatOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMsg[]>([]);
-  const [input, setInput] = useState("");
-  const [name, setName] = useState("");
-  const [notifStatus, setNotifStatus] = useState<"default" | "granted" | "denied" | "unsupported">(
-    "default",
-  );
-  const [notifBusy, setNotifBusy] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   const [installHint, setInstallHint] = useState<string | null>(null);
-  const [sending, setSending] = useState(false);
-  const listRef = useRef<HTMLDivElement>(null);
-  const seeded = useRef(false);
-
   // Register SW + install prompt + display mode
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -45,9 +24,6 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
       // iOS Safari
       (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
     setInstalled(standalone);
-
-    if (!("Notification" in window)) setNotifStatus("unsupported");
-    else setNotifStatus(Notification.permission);
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
@@ -69,35 +45,6 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Seed chat when opened
-  useEffect(() => {
-    if (!chatOpen) {
-      seeded.current = false;
-      return;
-    }
-    if (seeded.current) return;
-    seeded.current = true;
-    setMessages([
-      {
-        id: uid(),
-        from: "bot",
-        text: "Bonjour — bienvenue chez HeisenWeb. Décrivez brièvement votre projet (objectif, délai, budget approximatif si vous le souhaitez).",
-        at: Date.now(),
-      },
-      {
-        id: uid(),
-        from: "bot",
-        text: "Pour ne manquer aucune réponse, activez les notifications ci-dessous. Vous pouvez aussi m’écrire directement à contact@heisenweb.fr.",
-        at: Date.now() + 1,
-      },
-    ]);
-  }, [chatOpen]);
-
-  useEffect(() => {
-    if (!listRef.current) return;
-    listRef.current.scrollTop = listRef.current.scrollHeight;
-  }, [messages, chatOpen]);
-
   const openChat = useCallback(() => setChatOpen(true), []);
   const closeChat = useCallback(() => setChatOpen(false), []);
 
@@ -107,103 +54,6 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
     window.addEventListener("heisenweb:open-chat", onOpen);
     return () => window.removeEventListener("heisenweb:open-chat", onOpen);
   }, [openChat]);
-
-  const enableNotifications = async () => {
-    if (!("Notification" in window)) {
-      setNotifStatus("unsupported");
-      return;
-    }
-    setNotifBusy(true);
-    try {
-      const perm = await Notification.requestPermission();
-      setNotifStatus(perm);
-      if (perm === "granted") {
-        try {
-          const reg = await navigator.serviceWorker?.ready;
-          if (reg?.showNotification) {
-            await reg.showNotification("HeisenWeb", {
-              body: "Notifications activées. Vous serez alerté des réponses.",
-              icon: "/icon.png",
-              tag: "heisenweb-welcome",
-            });
-          } else {
-            new Notification("HeisenWeb", {
-              body: "Notifications activées. Vous serez alerté des réponses.",
-              icon: "/icon.png",
-            });
-          }
-        } catch {
-          /* soft */
-        }
-        setMessages((m) => [
-          ...m,
-          {
-            id: uid(),
-            from: "bot",
-            text: "Parfait — les notifications sont activées sur cet appareil.",
-            at: Date.now(),
-          },
-        ]);
-      } else if (perm === "denied") {
-        setMessages((m) => [
-          ...m,
-          {
-            id: uid(),
-            from: "bot",
-            text: "Notifications refusées. Vous pourrez les activer plus tard dans les paramètres du navigateur.",
-            at: Date.now(),
-          },
-        ]);
-      }
-    } finally {
-      setNotifBusy(false);
-    }
-  };
-
-  const sendMessage = async () => {
-    const text = input.trim();
-    if (!text || sending) return;
-    setSending(true);
-    const userMsg: ChatMsg = { id: uid(), from: "user", text, at: Date.now() };
-    setMessages((m) => [...m, userMsg]);
-    setInput("");
-
-    // Soft prompt notifications if not decided
-    if (notifStatus === "default" && "Notification" in window) {
-      setMessages((m) => [
-        ...m,
-        {
-          id: uid(),
-          from: "bot",
-          text: "Souhaitez-vous activer les notifications pour être prévenu d’une réponse ? Utilisez le bouton ci-dessous.",
-          at: Date.now(),
-        },
-      ]);
-    }
-
-    // Envoi réel via mailto (pas de backend) — ouvre le client mail
-    const subject = encodeURIComponent(
-      `Contact HeisenWeb${name.trim() ? ` — ${name.trim()}` : ""}`,
-    );
-    const body = encodeURIComponent(
-      `${text}\n\n---\nNom: ${name.trim() || "(non renseigné)"}\nDepuis: vitrine HeisenWeb`,
-    );
-
-    // Ack visuel
-    setTimeout(() => {
-      setMessages((m) => [
-        ...m,
-        {
-          id: uid(),
-          from: "bot",
-          text: "Message préparé. Votre client mail va s’ouvrir pour l’envoyer à contact@heisenweb.fr. Merci — je reviens vers vous rapidement.",
-          at: Date.now(),
-        },
-      ]);
-      setSending(false);
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    }, 450);
-  };
 
   const handleInstall = async () => {
     setInstallHint(null);
@@ -307,128 +157,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Chat modal */}
-      {chatOpen && (
-        <div
-          className="chat-backdrop fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Discussion HeisenWeb"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeChat();
-          }}
-        >
-          <div className="chat-panel flex h-[min(88vh,640px)] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#12140f] shadow-2xl">
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3.5">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center border border-[#e4d7b0] font-serif text-lg font-bold text-[#e4d7b0]">
-                  H
-                </span>
-                <div>
-                  <p className="font-display text-sm font-bold uppercase tracking-wide text-[#e4d7b0]">
-                    Heisenweb
-                  </p>
-                  <p className="text-[11px] text-slate-500">Réponse sous 24–48 h · chat + mail</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={closeChat}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-400 hover:bg-white/5 hover:text-white"
-                aria-label="Fermer"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Notif banner */}
-            <div className="border-b border-white/[0.06] bg-[#c43c2c]/[0.06] px-4 py-3">
-              <div className="flex items-start gap-3">
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-[#cfe8ff]">Notifications</p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-slate-400">
-                    {notifStatus === "granted"
-                      ? "Activées sur cet appareil."
-                      : notifStatus === "denied"
-                        ? "Refusées — activez-les dans les paramètres du navigateur."
-                        : notifStatus === "unsupported"
-                          ? "Non supportées sur ce navigateur."
-                          : "Activez les notifications pour être alerté d’une réponse."}
-                  </p>
-                </div>
-                {notifStatus !== "granted" && notifStatus !== "unsupported" && (
-                  <button
-                    type="button"
-                    disabled={notifBusy || notifStatus === "denied"}
-                    onClick={() => void enableNotifications()}
-                    className="shrink-0 rounded-full bg-[#c43c2c] px-3 py-1.5 text-[11px] font-bold text-[#f4ead0] disabled:opacity-40"
-                  >
-                    {notifBusy ? "…" : "Activer"}
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* Messages */}
-            <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
-              {messages.map((m) => (
-                <div
-                  key={m.id}
-                  className={`flex ${m.from === "user" ? "justify-end" : "justify-start"}`}
-                >
-                  <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed ${
-                      m.from === "user"
-                        ? "rounded-br-md bg-[#c43c2c] text-[#f4ead0]"
-                        : "rounded-bl-md border border-white/[0.07] bg-white/[0.04] text-slate-200"
-                    }`}
-                  >
-                    {m.text}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Composer */}
-            <div className="border-t border-white/[0.07] p-3">
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Votre nom (optionnel)"
-                className="mb-2 w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white outline-none placeholder:text-slate-600 focus:border-[#c43c2c]/40"
-              />
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      void sendMessage();
-                    }
-                  }}
-                  placeholder="Votre message…"
-                  className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-600 focus:border-[#c43c2c]/40"
-                />
-                <button
-                  type="button"
-                  disabled={!input.trim() || sending}
-                  onClick={() => void sendMessage()}
-                  className="rounded-xl bg-[#c43c2c] px-4 text-sm font-bold text-[#f4ead0] disabled:opacity-40"
-                >
-                  Envoyer
-                </button>
-              </div>
-              <p className="mt-2 text-center text-[10px] text-slate-600">
-                Envoi via votre messagerie → {CONTACT_EMAIL}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+      {chatOpen && <ContactForm email={CONTACT_EMAIL} onClose={closeChat} />}
     </>
   );
 }
