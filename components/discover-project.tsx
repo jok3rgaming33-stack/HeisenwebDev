@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 
 export type ProjectDemo = {
   siteUrl: string;
-  adminUrl: string;
-  adminUser: string;
-  adminPassword: string;
+  /** À renseigner uniquement pour un compte de démonstration : ces identifiants sont publics. */
+  admin?: { url: string; user: string; password: string };
 };
 
 type Props = {
@@ -16,6 +15,7 @@ type Props = {
 };
 
 export function DiscoverProject({ projectTitle, accent, demo }: Props) {
+  const { admin } = demo;
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState<"user" | "pass" | null>(null);
 
@@ -77,7 +77,9 @@ export function DiscoverProject({ projectTitle, accent, demo }: Props) {
                   {projectTitle}
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">
-                  Accès public + panneau d&apos;administration de démonstration.
+                  {admin
+                    ? "Accès public + panneau d'administration de démonstration."
+                    : "Accès public. Panneau d'administration présenté sur demande."}
                 </p>
               </div>
               <button
@@ -101,57 +103,61 @@ export function DiscoverProject({ projectTitle, accent, demo }: Props) {
                 <span aria-hidden="true">↗</span>
               </a>
 
-              <a
-                href={demo.adminUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-[#0a0f18] transition-opacity hover:opacity-90"
-                style={{ background: accent }}
-              >
-                Accès panel admin
-                <span aria-hidden="true">↗</span>
-              </a>
+              {admin && (
+                <>
+                  <a
+                    href={admin.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-[#0a0f18] transition-opacity hover:opacity-90"
+                    style={{ background: accent }}
+                  >
+                    Accès panel admin
+                    <span aria-hidden="true">↗</span>
+                  </a>
 
-              <div
-                className="rounded-xl border px-3.5 py-3"
-                style={{
-                  borderColor: `${accent}33`,
-                  background: `${accent}0d`,
-                }}
-              >
-                <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Identifiants admin (démo)
-                </p>
-                <div className="space-y-2 font-mono text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-500">Utilisateur</span>
-                    <button
-                      type="button"
-                      onClick={() => void copy(demo.adminUser, "user")}
-                      className="rounded-md border border-white/10 bg-black/30 px-2 py-1 font-semibold text-white hover:border-white/20"
-                      title="Copier"
-                    >
-                      {demo.adminUser}
-                      {copied === "user" ? " ✓" : ""}
-                    </button>
+                  <div
+                    className="rounded-xl border px-3.5 py-3"
+                    style={{
+                      borderColor: `${accent}33`,
+                      background: `${accent}0d`,
+                    }}
+                  >
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      Identifiants admin (démo)
+                    </p>
+                    <div className="space-y-2 font-mono text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-500">Utilisateur</span>
+                        <button
+                          type="button"
+                          onClick={() => void copy(admin.user, "user")}
+                          className="rounded-md border border-white/10 bg-black/30 px-2 py-1 font-semibold text-white hover:border-white/20"
+                          title="Copier"
+                        >
+                          {admin.user}
+                          {copied === "user" ? " ✓" : ""}
+                        </button>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-500">Mot de passe</span>
+                        <button
+                          type="button"
+                          onClick={() => void copy(admin.password, "pass")}
+                          className="rounded-md border border-white/10 bg-black/30 px-2 py-1 font-semibold text-white hover:border-white/20"
+                          title="Copier"
+                        >
+                          {admin.password}
+                          {copied === "pass" ? " ✓" : ""}
+                        </button>
+                      </div>
+                    </div>
+                    <p className="mt-2.5 text-[10px] leading-relaxed text-slate-500">
+                      Clique sur un identifiant pour le copier, puis colle-le sur la page admin.
+                    </p>
                   </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-500">Mot de passe</span>
-                    <button
-                      type="button"
-                      onClick={() => void copy(demo.adminPassword, "pass")}
-                      className="rounded-md border border-white/10 bg-black/30 px-2 py-1 font-semibold text-white hover:border-white/20"
-                      title="Copier"
-                    >
-                      {demo.adminPassword}
-                      {copied === "pass" ? " ✓" : ""}
-                    </button>
-                  </div>
-                </div>
-                <p className="mt-2.5 text-[10px] leading-relaxed text-slate-500">
-                  Clique sur un identifiant pour le copier, puis colle-le sur la page admin.
-                </p>
-              </div>
+                </>
+              )}
             </div>
           </div>
         </div>
