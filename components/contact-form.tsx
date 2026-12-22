@@ -9,7 +9,15 @@ const field =
 const label = "mb-1.5 block text-xs font-semibold text-slate-300";
 
 /** Formulaire de contact en fenêtre : envoi direct par /api/contact. */
-export function ContactForm({ email: contactEmail, onClose }: { email: string; onClose: () => void }) {
+export function ContactForm({
+  email: contactEmail,
+  offer,
+  onClose,
+}: {
+  email: string;
+  offer: string | null;
+  onClose: () => void;
+}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -34,7 +42,7 @@ export function ContactForm({ email: contactEmail, onClose }: { email: string; o
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message, website }),
+        body: JSON.stringify({ name, email, message, website, offer: offer ?? "" }),
       });
       const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (response.ok && result?.ok) {
@@ -97,6 +105,11 @@ export function ContactForm({ email: contactEmail, onClose }: { email: string; o
           </div>
         ) : (
           <form onSubmit={(e) => void submit(e)} className="space-y-4 overflow-y-auto px-5 py-5">
+            {offer && (
+              <p className="border border-[#e4d7b0]/20 bg-[#0b0c09] px-3 py-2.5 text-sm text-[#c4b896]">
+                Devis pour : <strong className="font-semibold text-[#f4ead0]">{offer}</strong>
+              </p>
+            )}
             <div>
               <label htmlFor="contact-name" className={label}>
                 Nom <span className="font-normal text-slate-500">(facultatif)</span>

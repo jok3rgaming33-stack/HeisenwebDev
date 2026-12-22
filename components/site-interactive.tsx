@@ -13,6 +13,7 @@ type BeforeInstallPromptEvent = Event & {
 
 export function SiteInteractive({ children }: { children: React.ReactNode }) {
   const [chatOpen, setChatOpen] = useState(false);
+  const [offer, setOffer] = useState<string | null>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   const [installHint, setInstallHint] = useState<string | null>(null);
@@ -46,12 +47,18 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const openChat = useCallback(() => setChatOpen(true), []);
+  const openChat = useCallback((selected?: string) => {
+    setOffer(selected ?? null);
+    setChatOpen(true);
+  }, []);
   const closeChat = useCallback(() => setChatOpen(false), []);
 
   // Expose openChat via custom event so server page links can open modal
   useEffect(() => {
-    const onOpen = () => openChat();
+    const onOpen = (e: Event) => {
+      const selected = (e as CustomEvent<{ offer?: string } | null>).detail?.offer;
+      openChat(selected);
+    };
     window.addEventListener("heisenweb:open-chat", onOpen);
     return () => window.removeEventListener("heisenweb:open-chat", onOpen);
   }, [openChat]);
@@ -103,7 +110,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => void handleInstall()}
-              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-[#12140f]/90 px-3 py-1.5 text-[11px] font-semibold text-slate-200 backdrop-blur-md transition-colors hover:border-[#c43c2c]/40 hover:text-white sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-[#12140f]/90 px-3 py-1.5 text-[11px] font-semibold text-slate-200 backdrop-blur-md transition-colors hover:border-[#c43c2c]/40 hover:text-white xl:inline-flex"
               title="Installer en application"
             >
               <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -119,7 +126,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
             </button>
             <button
               type="button"
-              onClick={openChat}
+              onClick={() => openChat()}
               className="btn-glow rounded-full bg-[#c43c2c] px-4 py-2 text-[12px] font-bold tracking-wide text-[#f4ead0] transition-transform hover:scale-[1.02] sm:px-5 sm:text-[13px]"
             >
               Discutons
@@ -145,7 +152,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {chatOpen && <ContactForm email={CONTACT_EMAIL} onClose={closeChat} />}
+      {chatOpen && <ContactForm email={CONTACT_EMAIL} offer={offer} onClose={closeChat} />}
     </>
   );
 }

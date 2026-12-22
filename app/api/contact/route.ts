@@ -61,6 +61,7 @@ export async function POST(request: Request) {
   const name = text(body.name).replace(/[\r\n]+/g, " ");
   const email = text(body.email);
   const message = text(body.message);
+  const offer = text(body.offer).replace(/[\r\n]+/g, " ").slice(0, 60);
 
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(email) || email.length > LIMITS.email) {
     return fail(400, "Indiquez une adresse e-mail valide.");
@@ -94,8 +95,8 @@ export async function POST(request: Request) {
       from: { name: "Site HeisenWeb", address: user },
       to: process.env.CONTACT_TO || DEFAULT_ADDRESS,
       replyTo: { name: name || email, address: email },
-      subject: `Nouveau message du site${name ? ` — ${name}` : ""}`,
-      text: `${message}\n\n---\nNom : ${name || "(non renseigné)"}\nE-mail : ${email}\nEnvoyé depuis le formulaire de www.heisenweb.fr`,
+      subject: `${offer ? `Demande de devis (${offer})` : "Nouveau message du site"}${name ? ` — ${name}` : ""}`,
+      text: `${message}\n\n---\n${offer ? `Offre : ${offer}\n` : ""}Nom : ${name || "(non renseigné)"}\nE-mail : ${email}\nEnvoyé depuis le formulaire de www.heisenweb.fr`,
     });
   } catch (error) {
     console.error("[contact] échec SMTP :", error instanceof Error ? error.message : error);

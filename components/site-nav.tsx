@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode, type MouseEvent } from "react";
 
 const NAV = [
   { href: "#travail", label: "Réalisations" },
+  { href: "#tarifs", label: "Tarifs" },
   { href: "#competences", label: "Compétences" },
   { href: "#methode", label: "Méthode" },
   { href: "#contact", label: "Contact" },
@@ -47,7 +48,7 @@ export function HashLink({
 export function SiteNav() {
   return (
     <nav
-      className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 md:flex"
+      className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex"
       aria-label="Navigation principale"
     >
       {NAV.map((item) => (
@@ -63,7 +64,7 @@ export function SiteNav() {
   );
 }
 
-/** Menu mobile : bouton ☰ et panneau sous l’en-tête (masqué à partir de 768 px). */
+/** Menu mobile : bouton ☰ et panneau sous l’en-tête (masqué à partir de 1024 px). */
 export function MobileMenu({ installLabel, onInstall }: { installLabel: string; onInstall: () => void }) {
   const [open, setOpen] = useState(false);
 
@@ -72,7 +73,7 @@ export function MobileMenu({ installLabel, onInstall }: { installLabel: string; 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    const wide = window.matchMedia("(min-width: 768px)");
+    const wide = window.matchMedia("(min-width: 1024px)");
     const onWide = () => setOpen(false);
     window.addEventListener("keydown", onKey);
     wide.addEventListener("change", onWide);
@@ -83,7 +84,7 @@ export function MobileMenu({ installLabel, onInstall }: { installLabel: string; 
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
@@ -127,7 +128,7 @@ export function MobileMenu({ installLabel, onInstall }: { installLabel: string; 
                 setOpen(false);
                 onInstall();
               }}
-              className="mt-4 min-h-11 text-sm font-semibold text-[#c8c48a] sm:hidden"
+              className="mt-4 min-h-11 text-sm font-semibold text-[#c8c48a]"
             >
               {installLabel}
             </button>

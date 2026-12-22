@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HashLink } from "@/components/site-nav";
 import { BrandWordmark } from "@/components/brand-mark";
 import { SiteFooter, SiteHeader } from "@/components/site-frame";
+import { Pricing } from "@/components/pricing";
 
 const CONTACT_EMAIL = "contact@heisenweb.fr";
 
@@ -697,6 +698,8 @@ export default function Home() {
               </div>
             </div>
           </section>
+
+          <Pricing />
 
           {/* Skills */}
           <section
