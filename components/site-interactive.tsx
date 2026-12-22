@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ContactForm } from "@/components/contact-form";
 import { MobileMenu } from "@/components/site-nav";
+import type { Selection } from "@/lib/tarifs";
 
 const CONTACT_EMAIL = "contact@heisenweb.fr";
 
@@ -14,6 +15,7 @@ type BeforeInstallPromptEvent = Event & {
 export function SiteInteractive({ children }: { children: React.ReactNode }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [offer, setOffer] = useState<string | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   const [installHint, setInstallHint] = useState<string | null>(null);
@@ -47,8 +49,9 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const openChat = useCallback((selected?: string) => {
-    setOffer(selected ?? null);
+  const openChat = useCallback((detail?: { offer?: string; selection?: Selection } | null) => {
+    setOffer(detail?.offer ?? null);
+    setSelection(detail?.selection ?? null);
     setChatOpen(true);
   }, []);
   const closeChat = useCallback(() => setChatOpen(false), []);
@@ -56,8 +59,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
   // Expose openChat via custom event so server page links can open modal
   useEffect(() => {
     const onOpen = (e: Event) => {
-      const selected = (e as CustomEvent<{ offer?: string } | null>).detail?.offer;
-      openChat(selected);
+      openChat((e as CustomEvent<{ offer?: string; selection?: Selection } | null>).detail);
     };
     window.addEventListener("heisenweb:open-chat", onOpen);
     return () => window.removeEventListener("heisenweb:open-chat", onOpen);
@@ -152,7 +154,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {chatOpen && <ContactForm email={CONTACT_EMAIL} offer={offer} onClose={closeChat} />}
+      {chatOpen && <ContactForm email={CONTACT_EMAIL} offer={offer} selection={selection} onClose={closeChat} />}
     </>
   );
 }

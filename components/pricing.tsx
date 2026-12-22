@@ -1,27 +1,6 @@
 import { OpenChatButton } from "@/components/open-chat-button";
 import { PricingOptions } from "@/components/pricing-options";
-
-/** Les prix du site se modifient ici. */
-const OFFERS = [
-  {
-    name: "Site vitrine",
-    price: "790 €",
-    audience: "Pour les artisans et les indépendants qui veulent être trouvés et contactés.",
-    items: ["1 à 3 pages, adaptées au téléphone", "Formulaire de contact", "Mise en ligne sur votre nom de domaine"],
-  },
-  {
-    name: "Commande en ligne",
-    price: "1 900 €",
-    audience: "Pour les commerces et les producteurs qui veulent vendre ou préparer à l’avance.",
-    items: ["Catalogue et panier", "Retrait sur place ou livraison", "Espace de gestion des produits et des commandes"],
-  },
-  {
-    name: "Application sur mesure",
-    price: "3 500 €",
-    audience: "Pour un outil métier ou une machine à connecter.",
-    items: ["Étude de votre besoin", "Écrans validés avec vous avant le développement", "Comptes et accès selon les rôles"],
-  },
-];
+import { euros, OFFERS } from "@/lib/tarifs";
 
 const TERMS = [
   "Devis écrit et prix fixé avant de commencer",
@@ -51,7 +30,7 @@ export function Pricing() {
               <h3 className="text-lg font-semibold text-white">{offer.name}</h3>
               <p className="mt-4">
                 <span className="block text-sm text-[#b0a687]">à partir de</span>
-                <span className="font-display text-4xl font-bold text-[#e4d7b0]">{offer.price}</span>
+                <span className="font-display text-4xl font-bold text-[#e4d7b0]">{euros(offer.price)}</span>
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#b0a687]">{offer.audience}</p>
               <ul className="mb-8 mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#d6cba9] marker:text-[#c43c2c]">
@@ -73,7 +52,7 @@ export function Pricing() {
             Paiement en ligne, rendez-vous, référencement local : complétez votre offre selon vos besoins.
           </p>
           <div className="shrink-0 sm:w-56">
-            <PricingOptions className={button} />
+            <PricingOptions className="btn-glow min-h-11 w-full rounded-sm bg-[#c43c2c] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#fff6e0] transition-colors hover:bg-[#a83224]" />
           </div>
         </div>
 

@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { euros, summarize } from "@/lib/tarifs";
 
 /**
  * Formulaire de contact : envoie le message par la boîte OVH (Zimbra).
@@ -31,6 +32,29 @@ function fail(status: number, error: string) {
 
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
+/** Relit la sélection d'options et recalcule le total à partir des prix du site. */
+function readSelection(value: unknown) {
+  if (!value || typeof value !== "object") return null;
+  const { offer, options } = value as { offer?: unknown; options?: unknown };
+  const quote = summarize({
+    offer: typeof offer === "string" ? offer : null,
+    options: options && typeof options === "object" ? (options as Record<string, number>) : {},
+  });
+  if (!quote.offer && quote.lines.length === 0) return null;
+
+  const count = quote.lines.length;
+  const label = [quote.offer?.name, count > 0 && `${count} option${count > 1 ? "s" : ""}`].filter(Boolean).join(" + ");
+  const details = [
+    quote.offer ? `- ${quote.offer.name} : ${euros(quote.offer.price)}` : "- Aucune offre de départ choisie",
+    ...quote.lines.map(
+      (line) =>
+        `- ${line.name}${line.unit ? ` × ${line.quantity} (${line.unit})` : ""} : ${line.price === null ? "sur étude" : euros(line.price)}`,
+    ),
+    `Total estimé : ${euros(quote.total)}${quote.onStudy ? " + matériel sur étude" : ""}`,
+  ].join("\n");
+  return { label, details };
+}
+
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (origin) {
@@ -61,7 +85,8 @@ export async function POST(request: Request) {
   const name = text(body.name).replace(/[\r\n]+/g, " ");
   const email = text(body.email);
   const message = text(body.message);
-  const offer = text(body.offer).replace(/[\r\n]+/g, " ").slice(0, 60);
+  const quote = readSelection(body.selection);
+  const offer = quote?.label ?? text(body.offer).replace(/[\r\n]+/g, " ").slice(0, 60);
 
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(email) || email.length > LIMITS.email) {
     return fail(400, "Indiquez une adresse e-mail valide.");
@@ -96,7 +121,7 @@ export async function POST(request: Request) {
       to: process.env.CONTACT_TO || DEFAULT_ADDRESS,
       replyTo: { name: name || email, address: email },
       subject: `${offer ? `Demande de devis (${offer})` : "Nouveau message du site"}${name ? ` — ${name}` : ""}`,
-      text: `${message}\n\n---\n${offer ? `Offre : ${offer}\n` : ""}Nom : ${name || "(non renseigné)"}\nE-mail : ${email}\nEnvoyé depuis le formulaire de www.heisenweb.fr`,
+      text: `${message}\n\n---\n${quote ? `Sélection sur le site\n${quote.details}\n\n` : offer ? `Offre : ${offer}\n` : ""}Nom : ${name || "(non renseigné)"}\nE-mail : ${email}\nEnvoyé depuis le formulaire de www.heisenweb.fr`,
     });
   } catch (error) {
     console.error("[contact] échec SMTP :", error instanceof Error ? error.message : error);

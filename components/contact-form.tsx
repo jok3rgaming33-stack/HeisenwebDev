@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { euros, summarize, type Selection } from "@/lib/tarifs";
 
 type Status = "idle" | "sending" | "sent";
 
@@ -12,10 +13,12 @@ const label = "mb-1.5 block text-xs font-semibold text-slate-300";
 export function ContactForm({
   email: contactEmail,
   offer,
+  selection,
   onClose,
 }: {
   email: string;
   offer: string | null;
+  selection: Selection | null;
   onClose: () => void;
 }) {
   const [name, setName] = useState("");
@@ -24,6 +27,7 @@ export function ContactForm({
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
+  const quote = selection ? summarize(selection) : null;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -42,7 +46,7 @@ export function ContactForm({
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message, website, offer: offer ?? "" }),
+        body: JSON.stringify({ name, email, message, website, offer: offer ?? "", selection }),
       });
       const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (response.ok && result?.ok) {
@@ -109,6 +113,32 @@ export function ContactForm({
               <p className="border border-[#e4d7b0]/20 bg-[#0b0c09] px-3 py-2.5 text-sm text-[#c4b896]">
                 Devis pour : <strong className="font-semibold text-[#f4ead0]">{offer}</strong>
               </p>
+            )}
+            {quote && (
+              <div className="border border-[#e4d7b0]/20 bg-[#0b0c09] px-3 py-2.5 text-sm text-[#c4b896]">
+                <p className="font-semibold text-[#f4ead0]">Votre sélection</p>
+                <ul className="mt-1.5 space-y-1">
+                  {quote.offer && (
+                    <li className="flex justify-between gap-4">
+                      <span>{quote.offer.name}</span>
+                      <span className="shrink-0">{euros(quote.offer.price)}</span>
+                    </li>
+                  )}
+                  {quote.lines.map((line) => (
+                    <li key={line.id} className="flex justify-between gap-4">
+                      <span>
+                        {line.name}
+                        {line.quantity > 1 && ` × ${line.quantity}`}
+                      </span>
+                      <span className="shrink-0">{line.price === null ? "sur étude" : euros(line.price)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 flex justify-between gap-4 border-t border-[#e4d7b0]/15 pt-2 font-semibold text-[#f4ead0]">
+                  <span>Total estimé</span>
+                  <span className="shrink-0">{euros(quote.total)}</span>
+                </p>
+              </div>
             )}
             <div>
               <label htmlFor="contact-name" className={label}>
