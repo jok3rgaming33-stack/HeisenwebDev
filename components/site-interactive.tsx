@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const CONTACT_EMAIL = "heisenweb33@protonmail.com";
+const CONTACT_EMAIL = "contact@heisenweb.fr";
 
 type ChatMsg = {
   id: string;
@@ -87,7 +87,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
       {
         id: uid(),
         from: "bot",
-        text: "Pour ne manquer aucune réponse, activez les notifications ci-dessous. Vous pouvez aussi m’écrire directement à heisenweb33@protonmail.com.",
+        text: "Pour ne manquer aucune réponse, activez les notifications ci-dessous. Vous pouvez aussi m’écrire directement à contact@heisenweb.fr.",
         at: Date.now() + 1,
       },
     ]);
@@ -196,7 +196,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
         {
           id: uid(),
           from: "bot",
-          text: "Message préparé. Votre client mail va s’ouvrir pour l’envoyer à heisenweb33@protonmail.com. Merci — je reviens vers vous rapidement.",
+          text: "Message préparé. Votre client mail va s’ouvrir pour l’envoyer à contact@heisenweb.fr. Merci — je reviens vers vous rapidement.",
           at: Date.now(),
         },
       ]);

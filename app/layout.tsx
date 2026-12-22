@@ -28,6 +28,8 @@ const script = Caveat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.heisenweb.fr"),
+  alternates: { canonical: "/" },
   title: "HeisenWeb — Développeur full-stack | Conception & développement web",
   description:
     "Page vitrine HeisenWeb. Conception et développement d'applications web full-stack sur mesure : boutiques, admin, messagerie, paiements, PWA.",
@@ -41,6 +43,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "HeisenWeb — Développeur full-stack",
     description: "Des produits web solides, élégants et prêts pour la production.",
+    url: "/",
+    siteName: "HeisenWeb",
     type: "website",
     locale: "fr_FR",
   },

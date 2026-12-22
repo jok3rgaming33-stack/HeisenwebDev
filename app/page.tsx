@@ -3,7 +3,7 @@ import { DiscoverProject, type ProjectDemo } from "@/components/discover-project
 import { HashLink, LogoLink, SiteNav } from "@/components/site-nav";
 import { BrandWordmark, PeriodicH } from "@/components/brand-mark";
 
-const CONTACT_EMAIL = "heisenweb33@protonmail.com";
+const CONTACT_EMAIL = "contact@heisenweb.fr";
 
 const TECH = [
   "Next.js",
