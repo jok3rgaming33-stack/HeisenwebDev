@@ -27,4 +27,4 @@ export function progress(steps: Step[]) {
 
 /** Première étape qui n'est pas terminée, ou -1 si tout est prêt. */
 export const currentStep = (steps: Step[]) =>
-  steps.findIndex((step) => step.items.some((item) => item.status !== "fait"));
+  steps.findIndex((step) => step.items.length === 0 || step.items.some((item) => item.status !== "fait"));

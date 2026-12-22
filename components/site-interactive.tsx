@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ContactForm } from "@/components/contact-form";
 import { OptionsDialog } from "@/components/options-dialog";
 import { MobileMenu } from "@/components/site-nav";
@@ -109,6 +110,17 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
     }
   };
 
+  // Le bouton d'installation du pied de page passe par un événement.
+  const install = useRef(handleInstall);
+  useEffect(() => {
+    install.current = handleInstall;
+  });
+  useEffect(() => {
+    const onInstall = () => void install.current();
+    window.addEventListener("heisenweb:install", onInstall);
+    return () => window.removeEventListener("heisenweb:install", onInstall);
+  }, []);
+
   return (
     <>
       {/* Clone children is not needed — we inject nav actions via portal-like fixed UI */}
@@ -118,23 +130,12 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
       <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-16 sm:h-[4.25rem]">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-end px-5 sm:px-8">
           <div className="pointer-events-auto flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => void handleInstall()}
-              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-[#12140f]/90 px-3 py-1.5 text-[11px] font-semibold text-slate-200 backdrop-blur-md transition-colors hover:border-[#c43c2c]/40 hover:text-white xl:inline-flex"
-              title="Installer en application"
+            <Link
+              href="/espace-client"
+              className="hidden items-center rounded-full border border-white/12 bg-[#12140f]/90 px-3.5 py-2 text-[12px] font-semibold text-slate-200 backdrop-blur-md transition-colors hover:border-[#c43c2c]/40 hover:text-white xl:inline-flex"
             >
-              <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              {installed ? "Mode appli" : "Installer l’app"}
-            </button>
+              Espace client
+            </Link>
             <button
               type="button"
               onClick={() => openChat()}

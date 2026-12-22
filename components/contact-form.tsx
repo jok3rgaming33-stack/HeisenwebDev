@@ -194,7 +194,10 @@ export function ContactForm({
               {status === "sending" ? "Envoi en cours…" : hasQuote ? "Demander mon devis gratuit" : "Envoyer le message"}
             </button>
             <p className="text-center text-[11px] leading-relaxed text-slate-500">
-              Vos informations servent uniquement à vous répondre.
+              Vos informations servent uniquement à vous répondre.{" "}
+              <a href="/confidentialite" target="_blank" className="underline underline-offset-2 hover:text-white">
+                Confidentialité
+              </a>
             </p>
           </form>
         )}

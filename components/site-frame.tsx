@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { InstallButton } from "@/components/install-button";
 import { BrandWordmark, PeriodicH } from "@/components/brand-mark";
 import { LogoLink, SiteNav } from "@/components/site-nav";
 
@@ -29,9 +31,18 @@ export function SiteFooter() {
           </span>
           <span className="text-xs text-[#6e6854]">© {new Date().getFullYear()}</span>
         </div>
-        <p className="text-center text-xs text-slate-600 sm:text-right">
-          Applications web sur mesure · Bordeaux et Nouvelle-Aquitaine
-        </p>
+        <div className="flex flex-col items-center gap-1 sm:items-end">
+          <div className="flex flex-wrap justify-center gap-x-5 text-xs text-[#b0a687]">
+            <Link href="/espace-client" className="inline-flex min-h-9 items-center hover:text-white">
+              Espace client
+            </Link>
+            <Link href="/confidentialite" className="inline-flex min-h-9 items-center hover:text-white">
+              Confidentialité
+            </Link>
+            <InstallButton className="min-h-9 hover:text-white" />
+          </div>
+          <p className="text-center text-xs text-[#8d8468] sm:text-right">Applications web sur mesure · Bordeaux et Nouvelle-Aquitaine</p>
+        </div>
       </div>
     </footer>
   );

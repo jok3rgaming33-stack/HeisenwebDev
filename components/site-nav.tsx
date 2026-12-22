@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type ReactNode, type MouseEvent } from "react";
 
 const NAV = [
@@ -122,6 +123,13 @@ export function MobileMenu({ installLabel, onInstall }: { installLabel: string; 
                 {item.label}
               </HashLink>
             ))}
+            <Link
+              href="/espace-client"
+              onClick={() => setOpen(false)}
+              className="block border-b border-[#e4d7b0]/10 py-4 text-base font-medium text-[#e4d7b0]"
+            >
+              Espace client
+            </Link>
             <button
               type="button"
               onClick={() => {

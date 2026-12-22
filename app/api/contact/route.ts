@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import { DEFAULT_ADDRESS, mailer, mailReady } from "@/lib/mail";
 import { euros, summarize } from "@/lib/tarifs";
 
 /**
@@ -6,8 +6,6 @@ import { euros, summarize } from "@/lib/tarifs";
  * Variable à définir dans Vercel : SMTP_PASSWORD (mot de passe de contact@heisenweb.fr).
  * Facultatif : SMTP_USER, SMTP_HOST, CONTACT_TO.
  */
-
-const DEFAULT_ADDRESS = "contact@heisenweb.fr";
 
 const LIMITS = { name: 80, email: 160, message: 4000 };
 const MAX_BODY = 20_000;
@@ -95,8 +93,7 @@ export async function POST(request: Request) {
   if (!quote && message.length < 10) return fail(400, "Décrivez votre projet en quelques mots (10 caractères minimum).");
   if (message.length > LIMITS.message) return fail(400, `Message trop long (${LIMITS.message} caractères maximum).`);
 
-  const pass = process.env.SMTP_PASSWORD;
-  if (!pass) {
+  if (!mailReady()) {
     console.error("[contact] SMTP_PASSWORD n'est pas défini");
     return fail(503, "Le formulaire est momentanément indisponible.");
   }
@@ -104,17 +101,7 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "inconnue";
   if (tooMany(ip)) return fail(429, "Trop d'envois. Réessayez dans une heure.");
 
-  const user = process.env.SMTP_USER || DEFAULT_ADDRESS;
-  const transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || "ssl0.ovh.net",
-    port: 465,
-    secure: true,
-    auth: { user, pass },
-    connectionTimeout: 8000,
-    greetingTimeout: 8000,
-    socketTimeout: 10000,
-  });
-
+  const { transport, user } = mailer();
   try {
     await transport.sendMail({
       from: { name: "Site HeisenWeb", address: user },
