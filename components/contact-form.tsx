@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { euros, summarize, type Selection } from "@/lib/tarifs";
+import { QuoteBox } from "@/components/quote-box";
+import { EMPTY_SELECTION, summarize, type Selection } from "@/lib/tarifs";
 
 type Status = "idle" | "sending" | "sent";
 
@@ -12,13 +13,15 @@ const label = "mb-1.5 block text-xs font-semibold text-slate-300";
 /** Formulaire de contact en fenêtre : envoi direct par /api/contact. */
 export function ContactForm({
   email: contactEmail,
-  offer,
   selection,
+  onChange,
+  onShowOptions,
   onClose,
 }: {
   email: string;
-  offer: string | null;
-  selection: Selection | null;
+  selection: Selection;
+  onChange: (selection: Selection) => void;
+  onShowOptions: () => void;
   onClose: () => void;
 }) {
   const [name, setName] = useState("");
@@ -27,11 +30,13 @@ export function ContactForm({
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
-  const quote = selection ? summarize(selection) : null;
+  const quote = summarize(selection);
+  const hasQuote = Boolean(quote.offer) || quote.lines.length > 0;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      // Si la fenêtre des options est ouverte par-dessus, Échap ne ferme qu'elle.
+      if (e.key === "Escape" && !document.querySelector("dialog[open]")) onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -46,11 +51,12 @@ export function ContactForm({
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message, website, offer: offer ?? "", selection }),
+        body: JSON.stringify({ name, email, message, website, selection: hasQuote ? selection : null }),
       });
       const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (response.ok && result?.ok) {
         setStatus("sent");
+        onChange(EMPTY_SELECTION);
         return;
       }
       setError(result?.error ?? "L'envoi a échoué.");
@@ -109,37 +115,7 @@ export function ContactForm({
           </div>
         ) : (
           <form onSubmit={(e) => void submit(e)} className="space-y-4 overflow-y-auto px-5 py-5">
-            {offer && (
-              <p className="border border-[#e4d7b0]/20 bg-[#0b0c09] px-3 py-2.5 text-sm text-[#c4b896]">
-                Devis pour : <strong className="font-semibold text-[#f4ead0]">{offer}</strong>
-              </p>
-            )}
-            {quote && (
-              <div className="border border-[#e4d7b0]/20 bg-[#0b0c09] px-3 py-2.5 text-sm text-[#c4b896]">
-                <p className="font-semibold text-[#f4ead0]">Votre sélection</p>
-                <ul className="mt-1.5 space-y-1">
-                  {quote.offer && (
-                    <li className="flex justify-between gap-4">
-                      <span>{quote.offer.name}</span>
-                      <span className="shrink-0">{euros(quote.offer.price)}</span>
-                    </li>
-                  )}
-                  {quote.lines.map((line) => (
-                    <li key={line.id} className="flex justify-between gap-4">
-                      <span>
-                        {line.name}
-                        {line.quantity > 1 && ` × ${line.quantity}`}
-                      </span>
-                      <span className="shrink-0">{line.price === null ? "sur étude" : euros(line.price)}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-2 flex justify-between gap-4 border-t border-[#e4d7b0]/15 pt-2 font-semibold text-[#f4ead0]">
-                  <span>Total estimé</span>
-                  <span className="shrink-0">{euros(quote.total)}</span>
-                </p>
-              </div>
-            )}
+            <QuoteBox selection={selection} onChange={onChange} onShowOptions={onShowOptions} />
             <div>
               <label htmlFor="contact-name" className={label}>
                 Nom <span className="font-normal text-slate-500">(facultatif)</span>
@@ -171,14 +147,14 @@ export function ContactForm({
             </div>
             <div>
               <label htmlFor="contact-message" className={label}>
-                Votre projet
+                Votre projet{hasQuote && <span className="font-normal text-slate-500"> (facultatif)</span>}
               </label>
               <textarea
                 id="contact-message"
-                required
-                minLength={10}
+                required={!hasQuote}
+                minLength={hasQuote ? undefined : 10}
                 maxLength={4000}
-                rows={5}
+                rows={hasQuote ? 3 : 5}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Objectif, délai, budget approximatif si vous le souhaitez"
@@ -215,7 +191,7 @@ export function ContactForm({
               disabled={status === "sending"}
               className="w-full rounded-sm bg-[#c43c2c] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#f4ead0] disabled:opacity-50"
             >
-              {status === "sending" ? "Envoi en cours…" : "Envoyer le message"}
+              {status === "sending" ? "Envoi en cours…" : hasQuote ? "Demander mon devis gratuit" : "Envoyer le message"}
             </button>
             <p className="text-center text-[11px] leading-relaxed text-slate-500">
               Vos informations servent uniquement à vous répondre.

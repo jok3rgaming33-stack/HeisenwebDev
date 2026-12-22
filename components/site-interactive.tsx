@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ContactForm } from "@/components/contact-form";
+import { OptionsDialog } from "@/components/options-dialog";
 import { MobileMenu } from "@/components/site-nav";
-import type { Selection } from "@/lib/tarifs";
+import { EMPTY_SELECTION, type Selection } from "@/lib/tarifs";
 
 const CONTACT_EMAIL = "contact@heisenweb.fr";
 
@@ -14,8 +15,8 @@ type BeforeInstallPromptEvent = Event & {
 
 export function SiteInteractive({ children }: { children: React.ReactNode }) {
   const [chatOpen, setChatOpen] = useState(false);
-  const [offer, setOffer] = useState<string | null>(null);
-  const [selection, setSelection] = useState<Selection | null>(null);
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [selection, setSelection] = useState<Selection>(EMPTY_SELECTION);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   const [installHint, setInstallHint] = useState<string | null>(null);
@@ -49,9 +50,12 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const openChat = useCallback((detail?: { offer?: string; selection?: Selection } | null) => {
-    setOffer(detail?.offer ?? null);
-    setSelection(detail?.selection ?? null);
+  const openChat = useCallback((offer?: string) => {
+    // Avec une offre : on garde les options déjà cochées. Sans offre : on oublie une offre restée sans option.
+    setSelection((current) => {
+      if (offer) return { ...current, offer };
+      return Object.keys(current.options).length > 0 ? current : EMPTY_SELECTION;
+    });
     setChatOpen(true);
   }, []);
   const closeChat = useCallback(() => setChatOpen(false), []);
@@ -59,10 +63,15 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
   // Expose openChat via custom event so server page links can open modal
   useEffect(() => {
     const onOpen = (e: Event) => {
-      openChat((e as CustomEvent<{ offer?: string; selection?: Selection } | null>).detail);
+      openChat((e as CustomEvent<{ offer?: string } | null>).detail?.offer);
     };
+    const onOptions = () => setOptionsOpen(true);
     window.addEventListener("heisenweb:open-chat", onOpen);
-    return () => window.removeEventListener("heisenweb:open-chat", onOpen);
+    window.addEventListener("heisenweb:open-options", onOptions);
+    return () => {
+      window.removeEventListener("heisenweb:open-chat", onOpen);
+      window.removeEventListener("heisenweb:open-options", onOptions);
+    };
   }, [openChat]);
 
   const handleInstall = async () => {
@@ -154,7 +163,27 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {chatOpen && <ContactForm email={CONTACT_EMAIL} offer={offer} selection={selection} onClose={closeChat} />}
+      {chatOpen && (
+        <ContactForm
+          email={CONTACT_EMAIL}
+          selection={selection}
+          onChange={setSelection}
+          onShowOptions={() => setOptionsOpen(true)}
+          onClose={closeChat}
+        />
+      )}
+
+      <OptionsDialog
+        open={optionsOpen}
+        selection={selection}
+        onChange={setSelection}
+        onClose={() => setOptionsOpen(false)}
+        onConfirm={() => {
+          setOptionsOpen(false);
+          setChatOpen(true);
+        }}
+        confirmLabel={chatOpen ? "Valider ma sélection" : "Demander un devis"}
+      />
     </>
   );
 }

@@ -92,7 +92,7 @@ export async function POST(request: Request) {
     return fail(400, "Indiquez une adresse e-mail valide.");
   }
   if (name.length > LIMITS.name) return fail(400, "Nom trop long.");
-  if (message.length < 10) return fail(400, "Décrivez votre projet en quelques mots (10 caractères minimum).");
+  if (!quote && message.length < 10) return fail(400, "Décrivez votre projet en quelques mots (10 caractères minimum).");
   if (message.length > LIMITS.message) return fail(400, `Message trop long (${LIMITS.message} caractères maximum).`);
 
   const pass = process.env.SMTP_PASSWORD;
@@ -121,7 +121,7 @@ export async function POST(request: Request) {
       to: process.env.CONTACT_TO || DEFAULT_ADDRESS,
       replyTo: { name: name || email, address: email },
       subject: `${offer ? `Demande de devis (${offer})` : "Nouveau message du site"}${name ? ` — ${name}` : ""}`,
-      text: `${message}\n\n---\n${quote ? `Sélection sur le site\n${quote.details}\n\n` : offer ? `Offre : ${offer}\n` : ""}Nom : ${name || "(non renseigné)"}\nE-mail : ${email}\nEnvoyé depuis le formulaire de www.heisenweb.fr`,
+      text: `${message || "(pas de message)"}\n\n---\n${quote ? `Sélection sur le site\n${quote.details}\n\n` : offer ? `Offre : ${offer}\n` : ""}Nom : ${name || "(non renseigné)"}\nE-mail : ${email}\nEnvoyé depuis le formulaire de www.heisenweb.fr`,
     });
   } catch (error) {
     console.error("[contact] échec SMTP :", error instanceof Error ? error.message : error);

@@ -1,5 +1,5 @@
 import { OpenChatButton } from "@/components/open-chat-button";
-import { PricingOptions } from "@/components/pricing-options";
+import { OpenOptionsButton } from "@/components/open-options-button";
 import { euros, OFFERS } from "@/lib/tarifs";
 
 const TERMS = [
@@ -39,7 +39,7 @@ export function Pricing() {
                 ))}
               </ul>
               <div className="mt-auto">
-                <OpenChatButton offer={offer.name} className={button}>
+                <OpenChatButton offer={offer.id} className={button}>
                   Demander un devis<span className="sr-only"> : {offer.name}</span>
                 </OpenChatButton>
               </div>
@@ -52,7 +52,9 @@ export function Pricing() {
             Paiement en ligne, rendez-vous, référencement local : complétez votre offre selon vos besoins.
           </p>
           <div className="shrink-0 sm:w-56">
-            <PricingOptions className="btn-glow min-h-11 w-full rounded-sm bg-[#c43c2c] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#fff6e0] transition-colors hover:bg-[#a83224]" />
+            <OpenOptionsButton className="btn-glow min-h-11 w-full rounded-sm bg-[#c43c2c] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#fff6e0] transition-colors hover:bg-[#a83224]">
+              Plus d’options
+            </OpenOptionsButton>
           </div>
         </div>
 

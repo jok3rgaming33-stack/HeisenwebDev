@@ -1,6 +1,6 @@
 "use client";
 
-/** Ouvre le formulaire de contact (événement écouté par SiteInteractive), avec une offre si précisée. */
+/** Ouvre le formulaire de contact (événement écouté par SiteInteractive), avec une offre (identifiant de lib/tarifs) si précisée. */
 export function OpenChatButton({
   children,
   className,

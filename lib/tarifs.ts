@@ -81,10 +81,27 @@ export const OPTION_GROUPS: { name: string; options: Option[] }[] = [
   },
 ];
 
+/** Options proposées dans le formulaire de devis, selon l'offre choisie (identifiants ci-dessus). */
+export const SUGGESTED: Record<string, string[]> = {
+  vitrine: ["local", "textes", "rdv"],
+  commande: ["paiement", "creneaux", "alertes"],
+  application: ["tableau", "pdf", "installable"],
+};
+
 export const MAX_QUANTITY = 20;
 
 /** Choix du visiteur : une offre (facultative) et la quantité de chaque option cochée. */
 export type Selection = { offer: string | null; options: Record<string, number> };
+
+export const EMPTY_SELECTION: Selection = { offer: null, options: {} };
+
+/** Change la quantité d'une option ; 0 la retire. */
+export function withQuantity(selection: Selection, id: string, quantity: number): Selection {
+  const options = { ...selection.options };
+  if (quantity > 0) options[id] = Math.min(quantity, MAX_QUANTITY);
+  else delete options[id];
+  return { ...selection, options };
+}
 
 /** 1900 devient « 1 900 € », avec des espaces insécables. */
 export const euros = (amount: number) =>
