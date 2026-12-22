@@ -27,8 +27,12 @@ const TECH = [
 
 type Project = {
   tag: string
+  name: string
   title: string
-  pitch: string
+  /** L'histoire du projet. N'écrire que ce qui est vrai aujourd'hui. */
+  need: string
+  answer: string
+  change: string
   stack: string[]
   accent: string
   /** Groupes de fonctionnalités exhaustives */
@@ -42,9 +46,13 @@ type Project = {
 const PROJECTS: Project[] = [
   {
     tag: "Click & collect automatisé · 24h/24",
-    title: "CBD H24 — du smartphone au distributeur",
-    pitch:
-      "PWA de commande reliée à un vrai distributeur automatique : on choisit ses produits en ligne, on se place devant l’armoire, et la machine délivre chaque pièce depuis le téléphone. Un Raspberry Pi fait le lien entre le serveur et l’automate ; un back-office pilote stock, ventes et machines à distance.",
+    name: "CBD H24",
+    title: "Un distributeur automatique piloté depuis un téléphone",
+    need: "Vendre jour et nuit sans vendeur, et savoir à distance ce qu’il reste dans la machine.",
+    answer:
+      "Une application reliée à un distributeur existant. Le client commande, se place devant la machine et la fait distribuer depuis son téléphone.",
+    change:
+      "L’exploitant suit son stock et ses ventes, et reçoit une alerte si la machine s’arrête. La chaîne complète fonctionne sur une machine de test ; le paiement en ligne sera branché avant l’ouverture au public.",
     stack: [
       "Next.js",
       "TypeScript",
@@ -114,9 +122,13 @@ const PROJECTS: Project[] = [
   },
   {
     tag: "Commerce local & livraison",
-    title: "ApéroMaison — cave en ligne + tournée",
-    pitch:
-      "Site vitrine et commande pour une cave / apéro à domicile : catalogue par catégories, panier, suivi client, messagerie, et un admin centré sur la préparation des livraisons avec carte de tournée optimisée.",
+    name: "ApéroMaison",
+    title: "Une tournée de livraison qui s’organise toute seule",
+    need: "Livrer à domicile sans perdre son temps entre les adresses, les horaires et la route.",
+    answer:
+      "Une boutique en ligne qui vérifie la zone de livraison, et une carte qui range les arrêts dans le bon ordre.",
+    change:
+      "Le client suit sa commande. Le livreur part avec un itinéraire calculé sur les vraies routes, distance et durée comprises.",
     stack: ["Next.js", "TypeScript", "Leaflet", "OSRM", "Nominatim", "Vercel"],
     accent: "#d4a574",
     demo: {
@@ -186,9 +198,13 @@ const PROJECTS: Project[] = [
   },
   {
     tag: "Circuit court · Gironde",
-    title: "MonProducteur33 — de la ferme au hangar",
-    pitch:
-      "Mise en relation habitants / producteurs : on commande en ligne, on récupère à la ferme. Pas de tournée, pas de livraison. Le producteur fixe son prix net ; 10 % pour l’outil, déjà inclus. Paiement en ligne, remise au hangar par QR.",
+    name: "MonProducteur33",
+    title: "Les fermes de Gironde dans un seul panier",
+    need: "Acheter local, alors que chaque ferme a ses produits, ses prix et ses horaires.",
+    answer:
+      "Un seul site pour trouver les producteurs, commander dans plusieurs fermes et choisir son créneau de retrait.",
+    change:
+      "Le producteur fixe son prix net et remet la commande en scannant un QR code, sans feuille papier.",
     stack: ["Next.js", "TypeScript", "Leaflet", "QR Code", "PWA", "Vercel"],
     accent: "#7a9a4a",
     demo: {
@@ -246,10 +262,14 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    tag: "Plateforme multi-boutiques",
-    title: "Trois enseignes, un socle unique",
-    pitch:
-      "Regroupement de trois vitrines distinctes (marques et zones différentes) dans une même plateforme. Le client choisit son univers, y est renvoyé à chaque visite, et peut en changer sans recréer de compte. Livraison locale pour deux enseignes, envoi de colis pour la troisième, et un seul back-office pour tout piloter.",
+    tag: "Vente en ligne, livraison et colis",
+    name: "Plateforme multi-boutiques",
+    title: "Trois enseignes, un seul outil",
+    need: "Trois marques, trois clientèles, et trois fois plus de gestion.",
+    answer:
+      "Une plateforme commune où chaque enseigne garde son identité, ses produits et son mode de livraison.",
+    change:
+      "Le client passe d’une enseigne à l’autre avec le même compte. L’équipe pilote tout depuis un seul endroit.",
     stack: [
       "Next.js",
       "PostgreSQL",
@@ -323,10 +343,14 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    tag: "E-commerce opérationnel",
-    title: "Boutique en ligne + espace de gestion",
-    pitch:
-      "Une boutique complète pour vendre au quotidien : commande en ligne, livraison, messagerie avec les clients, programme de fidélité, et un espace de gestion qui réunit produits, stocks, commandes et promotions.",
+    tag: "Vente en ligne",
+    name: "Boutique et gestion",
+    title: "Toute la boutique au même endroit",
+    need: "Des commandes, des messages, un stock et des promotions éparpillés entre plusieurs outils.",
+    answer:
+      "Une boutique en ligne avec messagerie, programme de fidélité et espace de gestion.",
+    change:
+      "Le client commande et suit sa livraison. Le commerçant gère ses produits, son stock et ses échanges sans changer d’écran.",
     stack: ["Next.js", "PostgreSQL", "Drizzle", "WebAuthn", "PWA", "Web Push"],
     accent: "#c8c48a",
     features: [
@@ -399,6 +423,14 @@ const PROJECTS: Project[] = [
   },
 ]
 
+/** Le trajet d'une commande, affiché à côté du premier projet. */
+const CHAIN = [
+  { title: "Le téléphone", text: "Le client commande et confirme qu’il est devant la machine." },
+  { title: "Le serveur", text: "Il vérifie la commande et le stock." },
+  { title: "Le boîtier", text: "Un Raspberry Pi, dans la machine, transmet la demande." },
+  { title: "Le distributeur", text: "Il délivre le produit. Le stock se met à jour." },
+];
+
 const SKILLS = [
   {
     title: "Développement web",
@@ -428,6 +460,37 @@ const STEPS = [
   { n: "03", title: "Build", text: "Itérations courtes, features visibles, tests sur le vrai usage — pas seulement sur la maquette." },
   { n: "04", title: "Mise en ligne", text: "Déploiement, monitoring basique, corrections rapides. Vous repartez avec un outil qui tourne." },
 ];
+
+function Story({ story }: { story: { label: string; text: string }[] }) {
+  return (
+    <dl className="mt-6 space-y-4 first:mt-0">
+      {story.map((part) => (
+        <div key={part.label}>
+          <dt className="text-sm font-semibold text-[#e4d7b0]">{part.label}</dt>
+          <dd className="mt-0.5 text-base leading-relaxed text-[#c4b896]">{part.text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  if (!project.page && !project.demo) return null;
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+      {project.demo && <DiscoverProject projectTitle={project.name} accent={project.accent} demo={project.demo} />}
+      {project.page && (
+        <Link
+          href={project.page}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
+          style={{ color: project.accent }}
+        >
+          Voir comment ça marche <span aria-hidden="true">→</span>
+        </Link>
+      )}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -483,12 +546,13 @@ export default function Home() {
                 Chemistry. Code. Control.
               </p>
 
-              <h1 className="mt-6 max-w-2xl text-2xl font-semibold leading-snug text-[#f4ead0] sm:text-3xl">
-                Applications web sur mesure à Bordeaux et en Nouvelle-Aquitaine
+              <h1 className="mt-6 max-w-2xl text-balance text-2xl font-semibold leading-snug text-[#f4ead0] sm:text-3xl">
+                Commande en ligne et distributeurs connectés, à Bordeaux et en{" "}
+                <span className="whitespace-nowrap">Nouvelle-Aquitaine</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#c4b896] sm:text-lg">
-                Boutiques en ligne, click and collect, back-offices, messagerie, paiements : pour des
-                équipes qui veulent un outil qui tourne, pas un bricolage.
+                Je relie votre commerce au web. Vos clients commandent sur leur téléphone, puis retirent
+                en boutique, à la ferme ou au distributeur.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
@@ -568,130 +632,97 @@ export default function Home() {
           {/* Work */}
           <section id="travail" className="scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
             <div className="mx-auto max-w-6xl">
-              <div className="mb-5 flex flex-col gap-1 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
-                    Réalisations
-                  </p>
-                  <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                    Ce que je construis
-                  </h2>
-                </div>
-                <p className="max-w-xs text-xs text-slate-500 sm:text-right">
-                  Cinq projets distincts — détail fonctionnel.
-                </p>
-              </div>
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
+                Réalisations
+              </p>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Ce que je construis
+              </h2>
 
-              <div className="flex flex-col gap-3">
+              <div className="mt-10 flex flex-col gap-5">
                 {PROJECTS.map((p, i) => {
-                  const totalFeatures = p.features.reduce((n, g) => n + g.items.length, 0)
+                  const featured = i === 0
+                  const total = p.features.reduce((n, g) => n + g.items.length, 0)
+                  const story = [
+                    { label: "Le besoin", text: p.need },
+                    { label: "La réponse", text: p.answer },
+                    { label: "Ce que ça change", text: p.change },
+                  ]
                   return (
                     <article
-                      key={p.title}
-                      className="card-shine relative overflow-hidden rounded-sm border border-[#e4d7b0]/12 bg-[#12140f] px-4 py-3.5 sm:px-5 sm:py-4"
+                      key={p.name}
+                      className="card-shine rounded-sm border border-[#e4d7b0]/20 bg-[#0b0c09] px-5 py-7 sm:px-8 sm:py-9"
                     >
-                      {/* En-tête : une seule colonne, stack sous le pitch */}
-                      <header className="relative border-b border-white/[0.06] pb-2.5">
-                        <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                          <span className="font-mono text-[10px] tabular-nums text-slate-600">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <span
-                            className="rounded px-1.5 py-px text-[9px] font-bold uppercase tracking-wider"
-                            style={{
-                              background: `${p.accent}18`,
-                              color: p.accent,
-                              border: `1px solid ${p.accent}40`,
-                            }}
+                      <div className={featured ? "grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14" : "grid gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-14"}>
+                        <header>
+                          <p className="text-sm font-semibold" style={{ color: p.accent }}>
+                            {p.name}
+                          </p>
+                          <h3
+                            className={`mt-2 text-balance font-display font-bold leading-tight tracking-tight text-white ${
+                              featured ? "text-3xl sm:text-4xl" : "text-2xl sm:text-[1.75rem]"
+                            }`}
                           >
-                            {p.tag}
-                          </span>
-                          <span className="font-mono text-[10px] text-slate-600">
-                            {totalFeatures} fonctionnalités
-                          </span>
-                        </div>
-                        <h3 className="font-display text-base font-bold leading-tight tracking-tight text-white sm:text-lg">
-                          {p.title}
-                        </h3>
-                        <p className="mt-1 max-w-4xl text-[12px] leading-snug text-slate-400 sm:text-[12.5px]">
-                          {p.pitch}
-                        </p>
-                        <ul className="mt-2 flex flex-wrap gap-1">
-                          {p.stack.map((s) => (
-                            <li
-                              key={s}
-                              className="rounded border border-white/[0.08] bg-white/[0.02] px-1.5 py-px font-mono text-[9px] text-slate-500"
-                            >
-                              {s}
-                            </li>
-                          ))}
-                        </ul>
-                        {p.page && (
-                          <Link
-                            href={p.page}
-                            className="mr-5 mt-2 inline-flex items-center gap-1 text-[11px] font-semibold transition-colors hover:underline"
-                            style={{ color: p.accent }}
-                          >
-                            Comment fonctionne ce distributeur connecté
-                            <span aria-hidden="true">→</span>
-                          </Link>
-                        )}
-                        {p.demo?.siteUrl && (
-                          <a
-                            href={p.demo.siteUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold transition-colors hover:underline"
-                            style={{ color: p.accent }}
-                          >
-                            Voir le site
-                            <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
-                      </header>
+                            {p.title}
+                          </h3>
+                          {!featured && <p className="mt-3 text-sm text-[#b0a687]">{p.tag}</p>}
+                          {featured && <Story story={story} />}
+                          {featured && <ProjectLinks project={p} />}
+                        </header>
 
-                      {/*
-                        Flux multi-colonnes : les blocs se tassent les uns sous les autres
-                        (plus de grand vide à droite d’une longue liste).
-                      */}
-                      <div className="relative mt-2.5 columns-1 gap-x-6 sm:columns-2 lg:columns-3">
-                        {p.features.map((block) => (
-                          <div
-                            key={block.group}
-                            className="mb-2.5 break-inside-avoid"
-                          >
-                            <h4
-                              className="mb-0.5 text-[10px] font-bold uppercase tracking-wide"
-                              style={{ color: p.accent }}
-                            >
-                              {block.group}
-                              <span className="ml-1 font-mono text-[9px] font-normal normal-case tracking-normal text-slate-600">
-                                ({block.items.length})
-                              </span>
-                            </h4>
-                            <ul className="text-[11.5px] leading-[1.4] text-slate-400">
-                              {block.items.map((item) => (
-                                <li key={item} className="flex gap-1.5 py-[1px]">
-                                  <span
-                                    className="mt-[0.45em] h-1 w-1 shrink-0 rounded-full opacity-70"
-                                    style={{ background: p.accent }}
-                                    aria-hidden="true"
-                                  />
-                                  <span className="min-w-0">{item}</span>
-                                </li>
-                              ))}
-                            </ul>
+                        {featured ? (
+                          <ol className="self-center border-l-2 border-[#c8f54a]/40 pl-6" aria-label="Le trajet d’une commande">
+                            {CHAIN.map((step, n) => (
+                              <li key={step.title} className="relative py-3.5">
+                                <span
+                                  aria-hidden="true"
+                                  className="absolute -left-[2.35rem] top-4 flex h-6 w-6 items-center justify-center rounded-full bg-[#c8f54a] text-xs font-bold text-[#0b0c09]"
+                                >
+                                  {n + 1}
+                                </span>
+                                <p className="font-semibold text-[#f4ead0]">{step.title}</p>
+                                <p className="mt-0.5 text-sm leading-relaxed text-[#b0a687]">{step.text}</p>
+                              </li>
+                            ))}
+                          </ol>
+                        ) : (
+                          <div>
+                            <Story story={story} />
+                            <ProjectLinks project={p} />
                           </div>
-                        ))}
+                        )}
                       </div>
 
-                      {p.demo && (
-                        <DiscoverProject
-                          projectTitle={p.title}
-                          accent={p.accent}
-                          demo={p.demo}
-                        />
-                      )}
+                      <details className="group mt-6 border-t border-[#e4d7b0]/12">
+                        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 pt-3 text-sm text-[#b0a687] hover:text-white [&::-webkit-details-marker]:hidden">
+                          <span aria-hidden="true" className="transition-transform group-open:rotate-90">
+                            ›
+                          </span>
+                          Le détail technique : {total} fonctionnalités
+                        </summary>
+                        <p className="mt-2 text-sm text-[#b0a687]">{p.stack.join(" · ")}</p>
+                        <div className="mt-5 columns-1 gap-x-8 sm:columns-2 lg:columns-3">
+                          {p.features.map((block) => (
+                            <div key={block.group} className="mb-6 break-inside-avoid">
+                              <h4 className="mb-1.5 text-sm font-semibold" style={{ color: p.accent }}>
+                                {block.group}
+                              </h4>
+                              <ul className="space-y-1 text-sm leading-snug text-[#c4b896]">
+                                {block.items.map((item) => (
+                                  <li key={item} className="flex gap-2">
+                                    <span
+                                      className="mt-[0.5em] h-1 w-1 shrink-0 rounded-full"
+                                      style={{ background: p.accent }}
+                                      aria-hidden="true"
+                                    />
+                                    <span className="min-w-0">{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </details>
                     </article>
                   )
                 })}

@@ -40,11 +40,11 @@ export function DiscoverProject({ projectTitle, accent, demo }: Props) {
 
   return (
     <>
-      <div className="relative mt-3 flex justify-center border-t border-white/[0.06] pt-3">
+      <div className="relative">
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="rounded-full px-5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0a0f18] transition-transform hover:scale-[1.02]"
+          className="min-h-11 rounded-full px-5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0a0f18] transition-transform hover:scale-[1.02]"
           style={{
             background: accent,
             boxShadow: `0 0 24px ${accent}40`,
