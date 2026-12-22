@@ -1,4 +1,5 @@
 import { OpenChatButton } from "@/components/open-chat-button";
+import { PricingOptions } from "@/components/pricing-options";
 
 /** Les prix du site se modifient ici. */
 const OFFERS = [
@@ -65,6 +66,15 @@ export function Pricing() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm leading-relaxed text-[#c4b896]">
+            Paiement en ligne, rendez-vous, référencement local : complétez votre offre selon vos besoins.
+          </p>
+          <div className="shrink-0 sm:w-56">
+            <PricingOptions className={button} />
+          </div>
         </div>
 
         <div className="mt-6 flex flex-col gap-6 border border-[#e4d7b0]/15 bg-[#12140f] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
