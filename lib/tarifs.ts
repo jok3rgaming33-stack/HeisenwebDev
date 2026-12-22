@@ -76,6 +76,7 @@ export const OPTION_GROUPS: { name: string; options: Option[] }[] = [
     options: [
       { id: "formation", name: "Prise en main", detail: "Une heure en visio, avec un guide écrit", price: 60 },
       { id: "corrections", name: "Corrections supplémentaires", detail: "En plus des deux séries comprises", price: 90, unit: "par série" },
+      { id: "panne", name: "Alerte de panne", detail: "Un e-mail automatique si votre site ne répond plus", price: 60 },
       { id: "heure", name: "Intervention à l’heure", detail: "Petites demandes en dehors du suivi mensuel", price: 45, unit: "par heure" },
     ],
   },

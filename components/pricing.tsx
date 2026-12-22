@@ -98,7 +98,7 @@ export function Pricing() {
           <div className="max-w-2xl">
             <h3 className="text-lg font-semibold text-white">Suivi mensuel, après la mise en ligne</h3>
             <p className="mt-2 text-sm leading-relaxed text-[#b0a687]">
-              Votre site reste à jour, sauvegardé et surveillé. Vous avez aussi droit à deux demandes de
+              Votre site reste à jour et sauvegardé. Vous avez aussi droit à deux demandes de
               modification par mois : un texte, des photos, un prix, des horaires.
             </p>
             <p className="mt-3 text-sm font-semibold text-[#e4d7b0]">
