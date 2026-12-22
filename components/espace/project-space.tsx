@@ -214,7 +214,7 @@ export function ProjectSpace({ project, readOnly }: { project: Project; readOnly
   );
 
   return (
-    <div className="border border-[#e4d7b0]/20 bg-[#0b0c09]">
+    <div className="border border-[#e4d7b0]/35 bg-[#0b0c09]">
       <ProgressHeader title={project.title} schedule={project.schedule} steps={project.steps} />
 
       <div className="grid border-t border-[#e4d7b0]/15 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">

@@ -5,9 +5,9 @@ import { currentStep, progress, STATUS_LABELS, type ItemStatus, type Step } from
 export const primary =
   "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm bg-[#c43c2c] px-5 py-2.5 text-sm font-bold text-[#fff6e0] transition-colors hover:bg-[#a83224]";
 export const secondary =
-  "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-[#e4d7b0]/30 px-5 py-2.5 text-sm font-semibold text-[#e6dcc4] transition-colors hover:border-[#e4d7b0]/60";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm border border-[#e4d7b0]/50 px-5 py-2.5 text-sm font-semibold text-[#e6dcc4] transition-colors hover:border-[#e4d7b0]/80";
 export const field =
-  "w-full rounded-sm border border-[#e4d7b0]/25 bg-[#0b0c09] px-3 py-2.5 text-base text-white placeholder:text-[#8d8468] sm:text-sm";
+  "w-full rounded-sm border border-[#e4d7b0]/50 bg-[#0b0c09] px-3 py-2.5 text-base text-white placeholder:text-[#8d8468] sm:text-sm";
 export const h3 = "text-lg font-semibold text-white";
 
 const MARK: Record<ItemStatus, { sign: string; className: string }> = {

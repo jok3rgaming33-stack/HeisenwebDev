@@ -12,7 +12,7 @@ import { STATUS_LABELS, type ItemStatus } from "@/lib/projet";
 
 const label = "block text-sm font-semibold text-[#f4ead0]";
 const quiet = "min-h-11 text-sm text-[#b0a687] underline underline-offset-4 hover:text-white";
-const panel = "border border-[#e4d7b0]/20 bg-[#0b0c09] px-5 py-7 sm:px-8";
+const panel = "border border-[#e4d7b0]/35 bg-[#0b0c09] px-5 py-7 sm:px-8";
 const check = "h-5 w-5 shrink-0 accent-[#c43c2c]";
 
 function ProjectFields({ project }: { project?: Project }) {
@@ -65,7 +65,7 @@ function StatusSelect({ id, name, status }: { id: string; name: string; status: 
         const next = e.target.value;
         start(async () => void (await setItemStatus(id, next)));
       }}
-      className="min-h-11 rounded-sm border border-[#e4d7b0]/25 bg-[#12140f] px-2 text-sm text-[#e6dcc4] disabled:opacity-50"
+      className="min-h-11 rounded-sm border border-[#e4d7b0]/50 bg-[#12140f] px-2 text-sm text-[#e6dcc4] disabled:opacity-50"
     >
       {Object.entries(STATUS_LABELS).map(([value, text]) => (
         <option key={value} value={value}>{text}</option>
@@ -115,7 +115,7 @@ function Publish({ project }: { project: Project }) {
               id="a-capture"
               name="capture"
               type="file"
-              className="mt-1.5 block w-full text-sm text-[#c4b896] file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-sm file:border file:border-solid file:border-[#e4d7b0]/30 file:bg-transparent file:px-4 file:text-sm file:font-semibold file:text-[#e6dcc4]"
+              className="mt-1.5 block w-full text-sm text-[#c4b896] file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-sm file:border file:border-solid file:border-[#e4d7b0]/50 file:bg-transparent file:px-4 file:text-sm file:font-semibold file:text-[#e6dcc4]"
             />
           </div>
           <div>
@@ -239,7 +239,7 @@ function Steps({ project }: { project: Project }) {
   return (
     <section className={panel} aria-labelledby="etapes">
       <h2 id="etapes" className={h3}>Étapes et éléments</h2>
-      <p className="mt-1 text-sm leading-relaxed text-[#b0a687]">Le pourcentage se calcule seul. Listez tous les éléments dès le début : en ajouter ensuite fait reculer la barre.</p>
+      <p className="mt-1 text-sm leading-relaxed text-[#b0a687]">Le pourcentage se calcule seul. Listez tous les éléments dès le début : en ajouter ensuite fait reculer la barre.</p>
       {project.steps.map((step) => (
         <div key={step.id} className="mt-6">
           <h3 className="font-semibold text-[#e4d7b0]">
