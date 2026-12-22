@@ -13,6 +13,14 @@ const TERMS = [
 const button =
   "min-h-11 w-full rounded-sm border border-[#e4d7b0]/30 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#e6dcc4] transition-colors hover:border-[#c43c2c] hover:bg-[#c43c2c] hover:text-[#f4ead0]";
 
+/** Même bouton pour « Plus d’options » et la démonstration. */
+const redButton =
+  "btn-glow min-h-11 w-full rounded-sm bg-[#c43c2c] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#fff6e0] transition-colors hover:bg-[#a83224]";
+
+/** Encarts sous les offres : même fond et même contour que le cadre des tarifs. */
+const panel =
+  "flex flex-col gap-6 border border-[#e4d7b0]/30 bg-[#0b0c09] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between";
+
 export function Pricing() {
   return (
     <section id="tarifs" className="scroll-mt-24 border-t border-white/[0.06] px-5 py-20 sm:px-8 sm:py-28">
@@ -25,7 +33,7 @@ export function Pricing() {
           fixé dans un devis gratuit, avant de commencer.
         </p>
 
-        <div className="mt-10 grid gap-px border border-[#e4d7b0]/15 bg-[#e4d7b0]/15 lg:grid-cols-3">
+        <div className="mt-10 grid gap-px border border-[#e4d7b0]/30 bg-[#e4d7b0]/30 lg:grid-cols-3">
           {OFFERS.map((offer) => (
             <article key={offer.name} className="flex flex-col bg-[#0b0c09] p-6 sm:p-8">
               <h3 className="text-lg font-semibold text-white">{offer.name}</h3>
@@ -34,12 +42,23 @@ export function Pricing() {
                 <span className="font-display text-4xl font-bold text-[#e4d7b0]">{euros(offer.price)}</span>
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#b0a687]">{offer.audience}</p>
-              <ul className="mb-8 mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#d6cba9] marker:text-[#c43c2c]">
+              <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#d6cba9] marker:text-[#c43c2c]">
                 {offer.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <div className="mt-auto">
+              <div className="mb-6 mt-auto pt-6">
+                <div className="border border-[#e4d7b0]/30 bg-[#e4d7b0]/[0.07] px-4 py-3">
+                  <p className="flex gap-2.5 text-sm font-semibold text-[#f4ead0]">
+                    <span aria-hidden="true" className="text-[#c8c48a]">✓</span>
+                    Suivi personnalisé de votre projet, compris
+                  </p>
+                  <p className="mt-1 pl-6 text-sm leading-relaxed text-[#c4b896]">
+                    Un espace en ligne pour voir l’avancement et valider chaque étape.
+                  </p>
+                </div>
+              </div>
+              <div>
                 <OpenChatButton offer={offer.id} className={button}>
                   Demander un devis<span className="sr-only"> : {offer.name}</span>
                 </OpenChatButton>
@@ -53,15 +72,31 @@ export function Pricing() {
             Paiement en ligne, rendez-vous, référencement local : complétez votre offre selon vos besoins.
           </p>
           <div className="shrink-0 sm:w-56">
-            <OpenOptionsButton className="btn-glow min-h-11 w-full rounded-sm bg-[#c43c2c] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#fff6e0] transition-colors hover:bg-[#a83224]">
+            <OpenOptionsButton className={redButton}>
               Plus d’options
             </OpenOptionsButton>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-6 border border-[#e4d7b0]/15 bg-[#12140f] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className={`${panel} mt-6`}>
           <div className="max-w-2xl">
-            <h3 className="text-lg font-semibold text-white">Suivi mensuel</h3>
+            <h3 className="text-lg font-semibold text-white">Suivi personnalisé de votre projet, compris dans chaque offre</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#b0a687]">
+              Dès le début, vous avez votre espace client : vous voyez l’avancement en images, vous validez chaque étape et vous
+              déposez vos logos, photos et textes.
+            </p>
+          </div>
+          <Link
+            href="/espace-client/demonstration"
+            className={`${redButton} inline-flex shrink-0 items-center justify-center text-center text-[#fff6e0]! sm:w-56`}
+          >
+            Essayer la démo
+          </Link>
+        </div>
+
+        <div className={`${panel} mt-4`}>
+          <div className="max-w-2xl">
+            <h3 className="text-lg font-semibold text-white">Suivi mensuel, après la mise en ligne</h3>
             <p className="mt-2 text-sm leading-relaxed text-[#b0a687]">
               Une fois en ligne, je m’occupe des mises à jour, des sauvegardes et de vos petites
               modifications, jusqu’à 30 minutes par mois.
@@ -73,22 +108,6 @@ export function Pricing() {
           <p className="shrink-0 font-display text-3xl font-bold text-[#e4d7b0]">
             39 € <span className="font-sans text-base font-normal text-[#b0a687]">par mois</span>
           </p>
-        </div>
-
-        <div className="flex flex-col gap-6 border border-t-0 border-[#e4d7b0]/15 bg-[#12140f] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
-            <h3 className="text-lg font-semibold text-white">Votre espace projet, compris dans chaque offre</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#b0a687]">
-              Pendant la création, vous voyez l’avancement en images, vous validez chaque étape et vous
-              déposez vos logos, photos et textes.
-            </p>
-          </div>
-          <Link
-            href="/espace-client/demonstration"
-            className={`${button} inline-flex shrink-0 items-center justify-center text-center lg:w-auto`}
-          >
-            Essayer la démonstration
-          </Link>
         </div>
 
         <h3 className="mt-10 text-base font-semibold text-white">Ce qui est prévu à chaque projet</h3>
