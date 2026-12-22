@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ContactForm } from "@/components/contact-form";
+import { MobileMenu } from "@/components/site-nav";
 
 const CONTACT_EMAIL = "contact@heisenweb.fr";
 
@@ -118,28 +119,15 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
             </button>
             <button
               type="button"
-              onClick={() => void handleInstall()}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#12140f]/90 text-slate-200 backdrop-blur-md hover:border-[#c43c2c]/40 sm:hidden"
-              aria-label="Installer en application"
-              title="Installer en application"
-            >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
               onClick={openChat}
               className="btn-glow rounded-full bg-[#c43c2c] px-4 py-2 text-[12px] font-bold tracking-wide text-[#f4ead0] transition-transform hover:scale-[1.02] sm:px-5 sm:text-[13px]"
             >
               Discutons
             </button>
+            <MobileMenu
+              installLabel={installed ? "Application installée" : "Installer l’application"}
+              onInstall={() => void handleInstall()}
+            />
           </div>
         </div>
       </div>
