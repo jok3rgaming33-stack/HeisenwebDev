@@ -34,7 +34,8 @@ export function BrandWordmark({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   return (
     <span className="flex items-center gap-1.5 sm:gap-2">
       <PeriodicH size={size === "lg" ? "lg" : size === "sm" ? "sm" : "md"} />
-      <span className={`font-display font-semibold uppercase text-[#e4d7b0] ${word}`}>
+      <span className="sr-only">HeisenWeb</span>
+      <span aria-hidden="true" className={`font-display font-semibold uppercase text-[#e4d7b0] ${word}`}>
         eisenweb
       </span>
     </span>

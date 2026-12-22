@@ -1,7 +1,9 @@
 import { OpenChatButton } from "@/components/open-chat-button";
 import { DiscoverProject, type ProjectDemo } from "@/components/discover-project";
-import { HashLink, LogoLink, SiteNav } from "@/components/site-nav";
-import { BrandWordmark, PeriodicH } from "@/components/brand-mark";
+import Link from "next/link";
+import { HashLink } from "@/components/site-nav";
+import { BrandWordmark } from "@/components/brand-mark";
+import { SiteFooter, SiteHeader } from "@/components/site-frame";
 
 const CONTACT_EMAIL = "contact@heisenweb.fr";
 
@@ -30,6 +32,8 @@ type Project = {
   accent: string
   /** Groupes de fonctionnalités exhaustives */
   features: { group: string; items: string[] }[]
+  /** Page détaillée du projet */
+  page?: string
   /** Démo live optionnelle (site, et admin seulement si un compte de démo existe) */
   demo?: ProjectDemo
 }
@@ -52,6 +56,7 @@ const PROJECTS: Project[] = [
       "Vercel",
     ],
     accent: "#c8f54a",
+    page: "/realisations/distributeur-connecte",
     demo: {
       siteUrl: "https://cbd-h24-retrait.vercel.app",
     },
@@ -430,25 +435,25 @@ const STEPS = [
 ];
 
 export default function Home() {
-  const year = new Date().getFullYear();
-
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "HeisenWeb",
+            url: "https://www.heisenweb.fr/",
+            inLanguage: "fr-FR",
+          }),
+        }}
+      />
       <div className="mesh" aria-hidden="true" />
       <div className="grid-overlay" aria-hidden="true" />
 
       <div className="relative z-10 min-h-screen text-[#e6dcc4]">
-        <header className="site-nav fixed inset-x-0 top-0 z-50 border-b border-[#e4d7b0]/10 bg-[#0b0c09]/88 backdrop-blur-xl">
-          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:h-[4.25rem] sm:px-8">
-            <LogoLink>
-              <BrandWordmark size="sm" />
-            </LogoLink>
-
-            <SiteNav />
-
-            <div className="w-[9.5rem] shrink-0 sm:w-[13.5rem]" aria-hidden="true" />
-          </div>
-        </header>
+        <SiteHeader />
 
         <main id="top">
           {/* Hero — visuel labo */}
@@ -483,9 +488,12 @@ export default function Home() {
                 Chemistry. Code. Control.
               </p>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#c4b896] sm:text-lg">
-                Applications sur mesure — boutiques, back-offices, messagerie, paiements, PWA —
-                pour des équipes qui veulent un outil qui tourne, pas un bricolage.
+              <h1 className="mt-6 max-w-2xl text-2xl font-semibold leading-snug text-[#f4ead0] sm:text-3xl">
+                Applications web sur mesure à Bordeaux et en Nouvelle-Aquitaine
+              </h1>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#c4b896] sm:text-lg">
+                Boutiques en ligne, click and collect, back-offices, messagerie, paiements : pour des
+                équipes qui veulent un outil qui tourne, pas un bricolage.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
@@ -544,9 +552,10 @@ export default function Home() {
               </div>
               <div className="space-y-5 text-[15px] leading-relaxed text-slate-400 sm:text-base">
                 <p>
-                  Je suis développeur full-stack. J&apos;interviens quand un projet a besoin
+                  Je suis développeur full-stack. On m&apos;appelle quand un projet a besoin
                   d&apos;être conçu, construit et mis en ligne sans multiplier les prestataires —
-                  design d&apos;interface, logique métier, admin, déploiement.
+                  design d&apos;interface, logique métier, admin, déploiement. J&apos;interviens à
+                  Bordeaux et dans toute la Nouvelle-Aquitaine.
                 </p>
                 <p>
                   Mon terrain : des produits qui doivent vraiment tourner au quotidien (commandes,
@@ -622,6 +631,16 @@ export default function Home() {
                             </li>
                           ))}
                         </ul>
+                        {p.page && (
+                          <Link
+                            href={p.page}
+                            className="mr-5 mt-2 inline-flex items-center gap-1 text-[11px] font-semibold transition-colors hover:underline"
+                            style={{ color: p.accent }}
+                          >
+                            Comment fonctionne ce distributeur connecté
+                            <span aria-hidden="true">→</span>
+                          </Link>
+                        )}
                         {p.demo?.siteUrl && (
                           <a
                             href={p.demo.siteUrl}
@@ -790,20 +809,7 @@ export default function Home() {
           </section>
         </main>
 
-        <footer className="border-t border-white/[0.06] px-5 py-8 sm:px-8">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
-            <div className="flex items-center gap-2.5">
-              <PeriodicH size="sm" />
-              <span className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#e4d7b0]">
-                eisenweb
-              </span>
-              <span className="text-xs text-[#6e6854]">© {year}</span>
-            </div>
-            <p className="text-center text-xs text-slate-600 sm:text-right">
-              Conception & développement web full-stack
-            </p>
-          </div>
-        </footer>
+        <SiteFooter />
       </div>
     </>
   );

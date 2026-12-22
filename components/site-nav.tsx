@@ -9,12 +9,14 @@ const NAV = [
   { href: "#contact", label: "Contact" },
 ] as const;
 
+/** Défile vers la section si elle est sur la page. Sinon, renvoie false : le lien ouvre l’accueil. */
 function scrollToId(hash: string) {
   const id = hash.startsWith("#") ? hash.slice(1) : hash;
   const el = document.getElementById(id);
-  if (!el) return;
+  if (!el) return false;
   el.scrollIntoView({ behavior: "smooth", block: "start" });
   window.history.replaceState(null, "", `#${id}`);
+  return true;
 }
 
 export function HashLink({
@@ -30,12 +32,11 @@ export function HashLink({
 }) {
   return (
     <a
-      href={href}
+      href={`/${href}`}
       className={className}
       onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-        e.preventDefault();
         onNavigate?.();
-        scrollToId(href);
+        if (scrollToId(href)) e.preventDefault();
       }}
     >
       {children}

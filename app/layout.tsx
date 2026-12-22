@@ -30,9 +30,9 @@ const script = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.heisenweb.fr"),
   alternates: { canonical: "/" },
-  title: "HeisenWeb — Développeur full-stack | Conception & développement web",
+  title: "Applications web sur mesure à Bordeaux | HeisenWeb",
   description:
-    "Page vitrine HeisenWeb. Conception et développement d'applications web full-stack sur mesure : boutiques, admin, messagerie, paiements, PWA.",
+    "Création d'applications web sur mesure à Bordeaux et en Nouvelle-Aquitaine : boutiques en ligne, click and collect, back-offices et distributeurs connectés.",
   robots: { index: true, follow: true },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
@@ -41,8 +41,8 @@ export const metadata: Metadata = {
     title: "HeisenWeb",
   },
   openGraph: {
-    title: "HeisenWeb — Développeur full-stack",
-    description: "Des produits web solides, élégants et prêts pour la production.",
+    title: "HeisenWeb, applications web sur mesure à Bordeaux",
+    description: "Boutiques en ligne, click and collect, back-offices et distributeurs connectés, à Bordeaux et en Nouvelle-Aquitaine.",
     url: "/",
     siteName: "HeisenWeb",
     type: "website",

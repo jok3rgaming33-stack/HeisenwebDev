@@ -1,0 +1,9 @@
+import type { MetadataRoute } from "next";
+
+/** Ajouter une ligne à chaque nouvelle page. */
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: "https://www.heisenweb.fr/", lastModified: "2026-12-22" },
+    { url: "https://www.heisenweb.fr/realisations/distributeur-connecte", lastModified: "2026-12-22" },
+  ];
+}
