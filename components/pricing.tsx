@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { OpenChatButton } from "@/components/open-chat-button";
 import { OpenOptionsButton } from "@/components/open-options-button";
 import { euros, OFFERS } from "@/lib/tarifs";
@@ -72,6 +73,22 @@ export function Pricing() {
           <p className="shrink-0 font-display text-3xl font-bold text-[#e4d7b0]">
             39 € <span className="font-sans text-base font-normal text-[#b0a687]">par mois</span>
           </p>
+        </div>
+
+        <div className="flex flex-col gap-6 border border-t-0 border-[#e4d7b0]/15 bg-[#12140f] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <h3 className="text-lg font-semibold text-white">Votre espace projet, compris dans chaque offre</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#b0a687]">
+              Pendant la création, vous voyez l’avancement en images, vous validez chaque étape et vous
+              déposez vos logos, photos et textes.
+            </p>
+          </div>
+          <Link
+            href="/espace-client/demonstration"
+            className={`${button} inline-flex shrink-0 items-center justify-center text-center lg:w-auto`}
+          >
+            Essayer la démonstration
+          </Link>
         </div>
 
         <h3 className="mt-10 text-base font-semibold text-white">Ce qui est prévu à chaque projet</h3>
