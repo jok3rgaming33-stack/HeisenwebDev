@@ -123,13 +123,13 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
           if (reg?.showNotification) {
             await reg.showNotification("HeisenWeb", {
               body: "Notifications activées. Vous serez alerté des réponses.",
-              icon: "/icon.svg",
+              icon: "/icon.png",
               tag: "heisenweb-welcome",
             });
           } else {
             new Notification("HeisenWeb", {
               body: "Notifications activées. Vous serez alerté des réponses.",
-              icon: "/icon.svg",
+              icon: "/icon.png",
             });
           }
         } catch {

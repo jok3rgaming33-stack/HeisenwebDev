@@ -36,6 +36,77 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
+    tag: "Click & collect automatisé · 24h/24",
+    title: "CBD H24 — du smartphone au distributeur",
+    pitch:
+      "PWA de commande reliée à un vrai distributeur automatique : on choisit ses produits en ligne, on se place devant l’armoire, et la machine délivre chaque pièce depuis le téléphone. Un Raspberry Pi fait le lien entre le serveur et l’automate ; un back-office pilote stock, ventes et machines à distance.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL (Neon)",
+      "Python",
+      "Raspberry Pi",
+      "MDB / Qibixx",
+      "PWA",
+      "Web Push",
+      "Vercel",
+    ],
+    accent: "#c8f54a",
+    demo: {
+      siteUrl: "https://cbd-h24-retrait.vercel.app",
+    },
+    features: [
+      {
+        group: "Boutique & commande",
+        items: [
+          "Contrôle d’âge (+18 ans) avant accès au catalogue",
+          "Choix du distributeur, catalogue et stock propres à chaque machine",
+          "Fiches produit avec photos et formats",
+          "Guide d’aide au choix (goût, format, budget)",
+          "Panier, codes promo et tunnel de commande (paiement en mode démo)",
+          "Stock réservé 24 h après la commande",
+          "Suivi de commande et messagerie avec l’exploitant",
+          "Mode application (PWA) installable",
+        ],
+      },
+      {
+        group: "Retrait au distributeur",
+        items: [
+          "Bouton « Je suis devant l’armoire » : pas de code à saisir",
+          "Position du téléphone vérifiée par le serveur, non conservée",
+          "Distribution pièce par pièce, suivie en direct à l’écran",
+          "Une seule session de retrait à la fois par machine",
+          "Échec de distribution détecté : la pièce peut être relancée",
+          "Signalement « Je n’ai pas reçu cette pièce »",
+        ],
+      },
+      {
+        group: "Liaison machine (IoT)",
+        items: [
+          "Agent Python sur Raspberry Pi, relié au bus MDB de l’automate",
+          "Aucun port ouvert : c’est le Pi qui interroge le serveur en HTTPS",
+          "Clé secrète propre à chaque machine",
+          "Résultats conservés en cas de coupure réseau, puis renvoyés",
+          "Commandes bloquées automatiquement si la machine est hors ligne",
+          "Redémarrage automatique en cas de blocage (watchdog)",
+        ],
+      },
+      {
+        group: "Back-office exploitant",
+        items: [
+          "Tableau de bord : ventes du jour et du mois, retraits, réclamations",
+          "Parc multi-machines : ajout et retrait de distributeurs",
+          "Commandes à distance : relancer l’agent, réinitialiser le lecteur, redémarrer",
+          "Stock par machine : capacité, seuils, réassort, historique",
+          "Alertes push : machine hors ligne, incident, stock bas",
+          "Codes promo (% ou €, dates, quota, panier minimum)",
+          "Récap des ventes et liste de réassort en export CSV",
+          "Équipe à 3 rôles (propriétaire, gérant, réassort) + journal des connexions",
+        ],
+      },
+    ],
+  },
+  {
     tag: "Commerce local & livraison",
     title: "ApéroMaison — cave en ligne + tournée",
     pitch:
@@ -322,77 +393,6 @@ const PROJECTS: Project[] = [
           "Vérifications d'identité, récupérations de compte",
           "News multi-slides, staff / whitelist, multi-admins, profits",
           "Deep-links admin (ouvrir un fil depuis une notif)",
-        ],
-      },
-    ],
-  },
-  {
-    tag: "Click & collect automatisé · 24h/24",
-    title: "CBD H24 — du smartphone au distributeur",
-    pitch:
-      "PWA de commande reliée à un vrai distributeur automatique : on choisit ses produits en ligne, on se place devant l’armoire, et la machine délivre chaque pièce depuis le téléphone. Un Raspberry Pi fait le lien entre le serveur et l’automate ; un back-office pilote stock, ventes et machines à distance.",
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL (Neon)",
-      "Python",
-      "Raspberry Pi",
-      "MDB / Qibixx",
-      "PWA",
-      "Web Push",
-      "Vercel",
-    ],
-    accent: "#c8f54a",
-    demo: {
-      siteUrl: "https://cbd-h24-retrait.vercel.app",
-    },
-    features: [
-      {
-        group: "Boutique & commande",
-        items: [
-          "Contrôle d’âge (+18 ans) avant accès au catalogue",
-          "Choix du distributeur, catalogue et stock propres à chaque machine",
-          "Fiches produit avec photos et formats",
-          "Guide d’aide au choix (goût, format, budget)",
-          "Panier, codes promo et tunnel de commande (paiement en mode démo)",
-          "Stock réservé 24 h après la commande",
-          "Suivi de commande et messagerie avec l’exploitant",
-          "Mode application (PWA) installable",
-        ],
-      },
-      {
-        group: "Retrait au distributeur",
-        items: [
-          "Bouton « Je suis devant l’armoire » : pas de code à saisir",
-          "Position du téléphone vérifiée par le serveur, non conservée",
-          "Distribution pièce par pièce, suivie en direct à l’écran",
-          "Une seule session de retrait à la fois par machine",
-          "Échec de distribution détecté : la pièce peut être relancée",
-          "Signalement « Je n’ai pas reçu cette pièce »",
-        ],
-      },
-      {
-        group: "Liaison machine (IoT)",
-        items: [
-          "Agent Python sur Raspberry Pi, relié au bus MDB de l’automate",
-          "Aucun port ouvert : c’est le Pi qui interroge le serveur en HTTPS",
-          "Clé secrète propre à chaque machine",
-          "Résultats conservés en cas de coupure réseau, puis renvoyés",
-          "Commandes bloquées automatiquement si la machine est hors ligne",
-          "Redémarrage automatique en cas de blocage (watchdog)",
-        ],
-      },
-      {
-        group: "Back-office exploitant",
-        items: [
-          "Tableau de bord : ventes du jour et du mois, retraits, réclamations",
-          "Parc multi-machines : ajout et retrait de distributeurs",
-          "Commandes à distance : relancer l’agent, réinitialiser le lecteur, redémarrer",
-          "Stock par machine : capacité, seuils, réassort, historique",
-          "Alertes push : machine hors ligne, incident, stock bas",
-          "Codes promo (% ou €, dates, quota, panier minimum)",
-          "Récap des ventes et liste de réassort en export CSV",
-          "Équipe à 3 rôles (propriétaire, gérant, réassort) + journal des connexions",
         ],
       },
     ],
