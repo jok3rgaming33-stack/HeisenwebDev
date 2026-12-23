@@ -495,22 +495,22 @@ const SKILLS = [
   {
     title: "Développement web",
     icon: "</>",
-    items: ["Interfaces React / Next.js", "Design system & responsive", "Animations & micro-interactions", "Accessibilité & perf"],
+    items: ["Des pages claires, sur téléphone comme sur ordinateur", "Une identité visuelle qui vous ressemble", "Des textes lisibles et des boutons évidents", "Un site installable comme une application"],
   },
   {
     title: "Applications",
     icon: "▣",
-    items: ["API & logique métier", "PostgreSQL / ORM", "Auth & sessions sécurisées", "Fichiers, push, cron"],
+    items: ["Des outils calés sur votre façon de travailler", "Commandes, stock et clients au même endroit", "Notifications sur le téléphone", "Du logiciel relié à une machine, si besoin"],
   },
   {
     title: "Performance",
     icon: "▦",
-    items: ["Architecture simple & scalable", "Admin opérationnel", "Paiements & messagerie", "Mise en prod Vercel"],
+    items: ["Des images allégées, des pages rapides à ouvrir", "Un espace de gestion simple à prendre en main", "Les tâches répétitives automatisées", "Une base prête à évoluer avec vous"],
   },
   {
     title: "Sécurité",
     icon: "▣",
-    items: ["Délais tenus", "Code maintenable", "Docs & handoff", "Support post-lancement"],
+    items: ["Connexion protégée", "Accès selon le rôle de chacun", "Données de chaque client cloisonnées", "Échanges chiffrés (HTTPS)"],
   },
 ];
 
@@ -518,7 +518,7 @@ const STEPS = [
   { n: "01", title: "Brief", text: "Objectifs, utilisateurs, contraintes. On clarifie avant d'écrire une ligne de code." },
   { n: "02", title: "Conception", text: "Parcours, écrans clés, stack adaptée. Une base saine pour aller vite ensuite." },
   { n: "03", title: "Build", text: "Itérations courtes, features visibles, tests sur le vrai usage — pas seulement sur la maquette." },
-  { n: "04", title: "Mise en ligne", text: "Déploiement, monitoring basique, corrections rapides. Vous repartez avec un outil qui tourne." },
+  { n: "04", title: "Mise en ligne", text: "Mise en ligne, vérifications, corrections rapides. Vous repartez avec un outil qui tourne." },
 ];
 
 function Story({ story }: { story: { label: string; text: string }[] }) {
@@ -683,8 +683,8 @@ export default function Home() {
                   que vous pouvez montrer à vos utilisateurs.
                 </p>
                 <p className="text-slate-300">
-                  Vous démarchez un client, un associé, un investisseur&nbsp;? Cette page est faite
-                  pour ça — claire, sérieuse, à la hauteur de ce que je livre.
+                  Vous avez une idée, ou un problème que personne n&apos;a su régler&nbsp;?
+                  Racontez-moi, je vous dis franchement ce qui est faisable.
                 </p>
               </div>
             </div>
