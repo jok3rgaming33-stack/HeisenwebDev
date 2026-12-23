@@ -11,7 +11,7 @@ const TERMS = [
 ];
 
 const button =
-  "min-h-11 w-full rounded-sm border border-[#e4d7b0]/30 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#e6dcc4] transition-colors hover:border-[#c43c2c] hover:bg-[#c43c2c] hover:text-[#f4ead0]";
+  "min-h-11 w-full rounded-sm border border-[#e4d7b0]/30 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#e6dcc4] transition-colors hover:border-[#c43c2c] hover:bg-[#c43c2c] hover:text-[#fff6e0]";
 
 /** Même bouton pour « Plus d’options » et la démonstration. */
 const redButton =

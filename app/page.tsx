@@ -576,11 +576,15 @@ export default function Home() {
         <main id="top">
           {/* Hero — visuel labo */}
           <section className="relative min-h-[88vh] overflow-hidden px-5 pb-16 pt-24 sm:px-8 sm:pb-20 sm:pt-28">
-            <img
-              src="/images/heisenweb-poster.jpg"
-              alt=""
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_20%] opacity-[0.42]"
-            />
+            <picture>
+              <source media="(max-width: 640px)" srcSet="/images/heisenweb-poster-mobile.webp" type="image/webp" />
+              <img
+                src="/images/heisenweb-poster.webp"
+                alt=""
+                fetchPriority="high"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_20%] opacity-[0.42]"
+              />
+            </picture>
             <div
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b0c09] via-[#0b0c09]/80 to-[#0b0c09]/35"
               aria-hidden="true"
@@ -596,7 +600,7 @@ export default function Home() {
               <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.42em] text-[#c8c48a] sm:text-xs">
                 Web solutions
               </p>
-              <p className="mt-2 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#c43c2c] sm:text-[11px]">
+              <p className="mt-2 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#e25c49] sm:text-[11px]">
                 <span className="h-px w-8 bg-[#c43c2c]" />
                 I am the one who codes
                 <span className="h-px w-8 bg-[#c43c2c]" />
@@ -619,7 +623,7 @@ export default function Home() {
               <div className="mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
                 <HashLink
                   href="#travail"
-                  className="btn-glow rounded-sm bg-[#c43c2c] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#f4ead0] transition-transform hover:scale-[1.02]"
+                  className="btn-glow rounded-sm bg-[#c43c2c] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#fff6e0]! transition-transform hover:scale-[1.02]"
                 >
                   Voir les réalisations
                 </HashLink>
@@ -647,9 +651,9 @@ export default function Home() {
                 {[...TECH, ...TECH].map((t, i) => (
                   <span
                     key={`${t}-${i}`}
-                    className="shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-slate-500"
+                    className="shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-slate-400"
                   >
-                    <span className="mr-10 text-[#c8c48a]/50">✦</span>
+                    <span className="mr-10 text-[#c8c48a]/65">✦</span>
                     {t}
                   </span>
                 ))}
@@ -859,9 +863,9 @@ export default function Home() {
                     key={step.n}
                     className="bg-[#0b0c09] p-6 transition-colors hover:bg-[#12140f] sm:p-8"
                   >
-                    <span className="font-mono text-xs text-[#c43c2c]">{step.n}</span>
+                    <span className="font-mono text-xs text-[#e25c49]">{step.n}</span>
                     <h3 className="font-display mt-3 text-xl font-bold text-white">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-500">{step.text}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{step.text}</p>
                   </div>
                 ))}
               </div>
@@ -894,7 +898,7 @@ export default function Home() {
                   </p>
 
                   <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                    <OpenChatButton className="btn-glow inline-flex w-full items-center justify-center rounded-sm bg-[#c43c2c] px-8 py-4 text-xs font-bold uppercase tracking-[0.16em] text-[#f4ead0] sm:w-auto">
+                    <OpenChatButton className="btn-glow inline-flex w-full items-center justify-center rounded-sm bg-[#c43c2c] px-8 py-4 text-xs font-bold uppercase tracking-[0.16em] text-[#fff6e0] sm:w-auto">
                       Écrire un message
                     </OpenChatButton>
                     <a

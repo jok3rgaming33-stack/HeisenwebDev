@@ -139,7 +139,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => openChat()}
-              className="btn-glow rounded-full bg-[#c43c2c] px-4 py-2 text-[12px] font-bold tracking-wide text-[#f4ead0] transition-transform hover:scale-[1.02] sm:px-5 sm:text-[13px]"
+              className="btn-glow rounded-full bg-[#c43c2c] px-4 py-2 text-[12px] font-bold tracking-wide text-[#fff6e0] transition-transform hover:scale-[1.02] sm:px-5 sm:text-[13px]"
             >
               Discutons
             </button>
@@ -156,7 +156,7 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
           {installHint}
           <button
             type="button"
-            className="mt-2 block w-full text-[11px] font-semibold text-[#c43c2c]"
+            className="mt-2 block w-full text-[11px] font-semibold text-[#e25c49]"
             onClick={() => setInstallHint(null)}
           >
             Fermer

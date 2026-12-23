@@ -29,7 +29,7 @@ export function SiteFooter() {
           <span aria-hidden="true" className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-[#e4d7b0]">
             eisenweb
           </span>
-          <span className="text-xs text-[#6e6854]">© {new Date().getFullYear()}</span>
+          <span className="text-xs text-[#958c70]">© {new Date().getFullYear()}</span>
         </div>
         <div className="flex flex-col items-center gap-1 sm:items-end">
           <div className="flex flex-wrap justify-center gap-x-5 text-xs text-[#b0a687]">

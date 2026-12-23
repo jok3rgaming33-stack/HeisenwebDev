@@ -146,7 +146,7 @@ export default function DistributeurConnectePage() {
               Indiquez-moi le modèle de la machine et ce que vous vendez. J’interviens à Bordeaux et dans
               toute la Nouvelle-Aquitaine.
             </p>
-            <OpenChatButton className="mt-6 rounded-sm bg-[#c43c2c] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#f4ead0]">
+            <OpenChatButton className="mt-6 rounded-sm bg-[#c43c2c] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#fff6e0]">
               Décrire mon projet
             </OpenChatButton>
           </section>

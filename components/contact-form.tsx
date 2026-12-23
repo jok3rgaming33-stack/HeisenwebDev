@@ -7,7 +7,7 @@ import { EMPTY_SELECTION, summarize, type Selection } from "@/lib/tarifs";
 type Status = "idle" | "sending" | "sent";
 
 const field =
-  "w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-base text-white outline-none placeholder:text-slate-500 focus:border-[#c43c2c]/60 sm:text-sm";
+  "w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-base text-white outline-none placeholder:text-slate-400 focus:border-[#c43c2c]/60 sm:text-sm";
 const label = "mb-1.5 block text-xs font-semibold text-slate-300";
 
 /** Formulaire de contact en fenêtre : envoi direct par /api/contact. */
@@ -118,7 +118,7 @@ export function ContactForm({
             <QuoteBox selection={selection} onChange={onChange} onShowOptions={onShowOptions} />
             <div>
               <label htmlFor="contact-name" className={label}>
-                Nom <span className="font-normal text-slate-500">(facultatif)</span>
+                Nom <span className="font-normal text-slate-400">(facultatif)</span>
               </label>
               <input
                 id="contact-name"
@@ -147,7 +147,7 @@ export function ContactForm({
             </div>
             <div>
               <label htmlFor="contact-message" className={label}>
-                Votre projet{hasQuote && <span className="font-normal text-slate-500"> (facultatif)</span>}
+                Votre projet{hasQuote && <span className="font-normal text-slate-400"> (facultatif)</span>}
               </label>
               <textarea
                 id="contact-message"
@@ -189,11 +189,11 @@ export function ContactForm({
             <button
               type="submit"
               disabled={status === "sending"}
-              className="w-full rounded-sm bg-[#c43c2c] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#f4ead0] disabled:opacity-50"
+              className="w-full rounded-sm bg-[#c43c2c] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#fff6e0] disabled:opacity-50"
             >
               {status === "sending" ? "Envoi en cours…" : hasQuote ? "Demander mon devis gratuit" : "Envoyer le message"}
             </button>
-            <p className="text-center text-[11px] leading-relaxed text-slate-500">
+            <p className="text-center text-[11px] leading-relaxed text-slate-400">
               Vos informations servent uniquement à vous répondre.{" "}
               <a href="/confidentialite" target="_blank" className="underline underline-offset-2 hover:text-white">
                 Confidentialité

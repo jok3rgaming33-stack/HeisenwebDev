@@ -76,7 +76,7 @@ export function DiscoverProject({ projectTitle, accent, demo }: Props) {
                 <h3 className="font-display mt-1 text-lg font-bold text-white">
                   {projectTitle}
                 </h3>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-400">
                   {admin
                     ? "Accès public + panneau d'administration de démonstration."
                     : "Accès public. Panneau d'administration présenté sur demande."}
@@ -128,7 +128,7 @@ export function DiscoverProject({ projectTitle, accent, demo }: Props) {
                     </p>
                     <div className="space-y-2 font-mono text-xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-500">Utilisateur</span>
+                        <span className="text-slate-400">Utilisateur</span>
                         <button
                           type="button"
                           onClick={() => void copy(admin.user, "user")}
@@ -140,7 +140,7 @@ export function DiscoverProject({ projectTitle, accent, demo }: Props) {
                         </button>
                       </div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-500">Mot de passe</span>
+                        <span className="text-slate-400">Mot de passe</span>
                         <button
                           type="button"
                           onClick={() => void copy(admin.password, "pass")}
@@ -152,7 +152,7 @@ export function DiscoverProject({ projectTitle, accent, demo }: Props) {
                         </button>
                       </div>
                     </div>
-                    <p className="mt-2.5 text-[10px] leading-relaxed text-slate-500">
+                    <p className="mt-2.5 text-[10px] leading-relaxed text-slate-400">
                       Clique sur un identifiant pour le copier, puis colle-le sur la page admin.
                     </p>
                   </div>
