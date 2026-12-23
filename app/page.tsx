@@ -23,6 +23,9 @@ const TECH = [
   "Leaflet",
   "Push notifications",
   "API REST",
+  "Python",
+  "Raspberry Pi",
+  "IA locale",
 ];
 
 type Project = {
@@ -37,6 +40,8 @@ type Project = {
   accent: string
   /** Groupes de fonctionnalités exhaustives */
   features: { group: string; items: string[] }[]
+  /** Exemples affichés à côté du texte */
+  images?: { src: string; width: number; height: number; alt: string; caption: string }[]
   /** Page détaillée du projet */
   page?: string
   /** Démo live optionnelle (site, et admin seulement si un compte de démo existe) */
@@ -48,11 +53,11 @@ const PROJECTS: Project[] = [
     tag: "Click & collect automatisé · 24h/24",
     name: "CBD H24",
     title: "Un distributeur automatique piloté depuis un téléphone",
-    need: "Vendre jour et nuit sans vendeur, et savoir à distance ce qu’il reste dans la machine.",
+    need: "Vendre jour et nuit, sans vendeur et sans remplacer la machine.",
     answer:
-      "Une application reliée à un distributeur existant. Le client commande, se place devant la machine et la fait distribuer depuis son téléphone.",
+      "J’ai relié un distributeur classique à une application. Le client commande en ligne, se place devant la machine et la fait distribuer d’un geste, sans code à saisir.",
     change:
-      "L’exploitant suit son stock et ses ventes, et reçoit une alerte si la machine s’arrête. La chaîne complète fonctionne sur une machine de test ; le paiement en ligne sera branché avant l’ouverture au public.",
+      "Le stock se met à jour tout seul, une alerte prévient quand il baisse, et le boîtier se redémarre à distance. La chaîne complète fonctionne sur une machine de test ; le paiement en ligne sera branché avant l’ouverture au public.",
     stack: [
       "Next.js",
       "TypeScript",
@@ -121,14 +126,69 @@ const PROJECTS: Project[] = [
     ],
   },
   {
+    tag: "Logiciel Windows et IA",
+    name: "Upscale 4000",
+    title: "Une IA qui agrandit photos et vidéos, sans rien envoyer en ligne",
+    need: "On m’a demandé une solution gratuite et complète, pour ne plus dépendre des outils en ligne à abonnement.",
+    answer:
+      "Un logiciel Windows qui fait travailler l’IA directement sur le PC. Une petite photo monte à 4 000 pixels, une vidéo 720p passe en 4K.",
+    change:
+      "Pas d’abonnement, et les fichiers ne quittent jamais l’ordinateur. Un dossier entier se traite d’un coup, avec une comparaison avant / après pour juger du résultat.",
+    stack: ["Python", "Real-ESRGAN", "Vulkan", "ffmpeg", "Tkinter"],
+    accent: "#ffa62b",
+    images: [
+      {
+        src: "/images/upscale-4000-avant-apres.webp",
+        width: 1600,
+        height: 900,
+        alt: "Œil de chat, flou à gauche, net à droite après agrandissement ×4",
+        caption: "Avant à gauche, après à droite : agrandissement ×4",
+      },
+      {
+        src: "/images/upscale-4000-interface.webp",
+        width: 1160,
+        height: 720,
+        alt: "Interface d’Upscale 4000 avec la comparaison avant / après",
+        caption: "L’interface du logiciel",
+      },
+    ],
+    features: [
+      {
+        group: "Photo",
+        items: [
+          "Carré 4000×4000 recadré",
+          "Carré 4000×4000, photo entière",
+          "Proportions d’origine",
+          "Modèles photo et dessin",
+          "Rendu net ou naturel",
+          "Transparence conservée",
+        ],
+      },
+      {
+        group: "Vidéo",
+        items: ["Sortie 4K ou ×2", "Modèle rapide pour la vidéo réelle", "Son d’origine conservé", "Formats verticaux gérés"],
+      },
+      { group: "Conversion", items: ["RAW Canon vers PNG 16 bits", "TIF vers JPG"] },
+      {
+        group: "Confort",
+        items: [
+          "Comparaison avant / après à 100 %",
+          "Traitement d’un dossier entier",
+          "Barre de progression et bouton d’arrêt",
+          "Traitement 100 % local",
+        ],
+      },
+    ],
+  },
+  {
     tag: "Commerce local & livraison",
     name: "ApéroMaison",
-    title: "Une tournée de livraison qui s’organise toute seule",
-    need: "Livrer à domicile sans perdre son temps entre les adresses, les horaires et la route.",
+    title: "La tournée de livraison qui se trace toute seule",
+    need: "Livrer à domicile sans passer sa journée à chercher le bon trajet.",
     answer:
-      "Une boutique en ligne qui vérifie la zone de livraison, et une carte qui range les arrêts dans le bon ordre.",
+      "Le site reconnaît la zone de livraison dès l’adresse saisie. Côté livreur, une carte calcule un ordre de passage optimisé, sur les vraies routes.",
     change:
-      "Le client suit sa commande. Le livreur part avec un itinéraire calculé sur les vraies routes, distance et durée comprises.",
+      "La journée s’organise en un écran : arrêts numérotés, distance, durée, commandes urgentes en couleur. Pendant ce temps, le client suit sa commande en ligne.",
     stack: ["Next.js", "TypeScript", "Leaflet", "OSRM", "Nominatim", "Vercel"],
     accent: "#d4a574",
     demo: {
@@ -200,11 +260,11 @@ const PROJECTS: Project[] = [
     tag: "Circuit court · Gironde",
     name: "MonProducteur33",
     title: "Les fermes de Gironde dans un seul panier",
-    need: "Acheter local, alors que chaque ferme a ses produits, ses prix et ses horaires.",
+    need: "Acheter local sans courir d’un site, d’un prix et d’un horaire à l’autre.",
     answer:
-      "Un seul site pour trouver les producteurs, commander dans plusieurs fermes et choisir son créneau de retrait.",
+      "Une carte des producteurs, un panier commun à plusieurs fermes et un créneau de retrait chez chacun.",
     change:
-      "Le producteur fixe son prix net et remet la commande en scannant un QR code, sans feuille papier.",
+      "Le producteur garde la main sur son prix net. À la remise, il scanne le QR code du client et la commande s’affiche, sans feuille papier.",
     stack: ["Next.js", "TypeScript", "Leaflet", "QR Code", "PWA", "Vercel"],
     accent: "#7a9a4a",
     demo: {
@@ -264,12 +324,12 @@ const PROJECTS: Project[] = [
   {
     tag: "Vente en ligne, livraison et colis",
     name: "Plateforme multi-boutiques",
-    title: "Trois enseignes, un seul outil",
-    need: "Trois marques, trois clientèles, et trois fois plus de gestion.",
+    title: "Trois enseignes, un seul moteur",
+    need: "Faire vivre trois marques sans tripler le travail.",
     answer:
-      "Une plateforme commune où chaque enseigne garde son identité, ses produits et son mode de livraison.",
+      "Une plateforme qui change de visage selon l’enseigne : ses couleurs, ses produits, sa façon de livrer.",
     change:
-      "Le client passe d’une enseigne à l’autre avec le même compte. L’équipe pilote tout depuis un seul endroit.",
+      "Un seul compte pour le client, qui peut se connecter avec son empreinte ou son visage. Un seul tableau de bord pour l’équipe, tournées de livraison comprises.",
     stack: [
       "Next.js",
       "PostgreSQL",
@@ -345,12 +405,12 @@ const PROJECTS: Project[] = [
   {
     tag: "Vente en ligne",
     name: "Boutique et gestion",
-    title: "Toute la boutique au même endroit",
-    need: "Des commandes, des messages, un stock et des promotions éparpillés entre plusieurs outils.",
+    title: "Une boutique pensée pour faire revenir ses clients",
+    need: "Vendre en ligne et garder le lien, sans jongler entre cinq outils.",
     answer:
-      "Une boutique en ligne avec messagerie, programme de fidélité et espace de gestion.",
+      "Commande, messagerie avec photos et messages vocaux, points de fidélité, parrainage : tout se passe dans la même application.",
     change:
-      "Le client commande et suit sa livraison. Le commerçant gère ses produits, son stock et ses échanges sans changer d’écran.",
+      "Le client reçoit les nouvelles de sa commande sur son téléphone. Le commerçant pilote stock, promotions et livraisons depuis un seul espace.",
     stack: ["Next.js", "PostgreSQL", "Drizzle", "WebAuthn", "PWA", "Web Push"],
     accent: "#c8c48a",
     features: [
@@ -547,12 +607,13 @@ export default function Home() {
               </p>
 
               <h1 className="mt-6 max-w-2xl text-balance text-2xl font-semibold leading-snug text-[#f4ead0] sm:text-3xl">
-                Commande en ligne et distributeurs connectés, à Bordeaux et en{" "}
+                Applications web et outils sur mesure, à Bordeaux et en{" "}
                 <span className="whitespace-nowrap">Nouvelle-Aquitaine</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#c4b896] sm:text-lg">
-                Je relie votre commerce au web. Vos clients commandent sur leur téléphone, puis retirent
-                en boutique, à la ferme ou au distributeur.
+                Une boutique en ligne qui trace ses tournées de livraison. Un distributeur piloté depuis un
+                téléphone. Une IA qui travaille sur votre PC, sans abonnement. Quand l’outil qu’il vous faut
+                n’existe pas, je le fabrique.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
@@ -642,6 +703,7 @@ export default function Home() {
               <div className="mt-10 flex flex-col gap-5">
                 {PROJECTS.map((p, i) => {
                   const featured = i === 0
+                  const wide = featured || Boolean(p.images)
                   const total = p.features.reduce((n, g) => n + g.items.length, 0)
                   const story = [
                     { label: "Le besoin", text: p.need },
@@ -653,21 +715,21 @@ export default function Home() {
                       key={p.name}
                       className="card-shine rounded-sm border border-[#e4d7b0]/20 bg-[#0b0c09] px-5 py-7 sm:px-8 sm:py-9"
                     >
-                      <div className={featured ? "grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14" : "grid gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-14"}>
+                      <div className={wide ? "grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14" : "grid gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-14"}>
                         <header>
                           <p className="text-sm font-semibold" style={{ color: p.accent }}>
                             {p.name}
                           </p>
                           <h3
                             className={`mt-2 text-balance font-display font-bold leading-tight tracking-tight text-white ${
-                              featured ? "text-3xl sm:text-4xl" : "text-2xl sm:text-[1.75rem]"
+                              wide ? "text-3xl sm:text-4xl" : "text-2xl sm:text-[1.75rem]"
                             }`}
                           >
                             {p.title}
                           </h3>
-                          {!featured && <p className="mt-3 text-sm text-[#b0a687]">{p.tag}</p>}
-                          {featured && <Story story={story} />}
-                          {featured && <ProjectLinks project={p} />}
+                          {!wide && <p className="mt-3 text-sm text-[#b0a687]">{p.tag}</p>}
+                          {wide && <Story story={story} />}
+                          {wide && <ProjectLinks project={p} />}
                         </header>
 
                         {featured ? (
@@ -685,6 +747,17 @@ export default function Home() {
                               </li>
                             ))}
                           </ol>
+                        ) : p.images ? (
+                          <div className="space-y-6 self-center">
+                            {p.images.map((image) => (
+                              <figure key={image.src}>
+                                <a href={image.src} target="_blank" rel="noopener noreferrer" className="block border border-[#e4d7b0]/20 transition-colors hover:border-[#e4d7b0]/60">
+                                  <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" className="block h-auto w-full" />
+                                </a>
+                                <figcaption className="mt-2 text-sm text-[#b0a687]">{image.caption}</figcaption>
+                              </figure>
+                            ))}
+                          </div>
                         ) : (
                           <div>
                             <Story story={story} />
