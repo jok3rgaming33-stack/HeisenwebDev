@@ -65,7 +65,7 @@ const FAQ = [
   },
   {
     q: "Que reste-t-il à payer ensuite ?",
-    a: "Votre nom de domaine et votre hébergement, réglés directement à leurs fournisseurs. Le suivi mensuel à 39 € est facultatif.",
+    a: "Votre nom de domaine et votre hébergement, réglés directement à leurs fournisseurs. Le suivi mensuel à 39 € est facultatif et sans engagement : mises à jour, sauvegardes et deux petites modifications par mois.",
   },
 ];
 

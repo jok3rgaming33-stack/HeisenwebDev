@@ -73,7 +73,7 @@ const FAQ = [
   },
   {
     q: "Comment changer un horaire ou ajouter une photo ?",
-    a: "Vous me l’envoyez et je m’en occupe. Le suivi mensuel à 39 €, facultatif, comprend deux demandes de ce type par mois. Sans suivi, je facture 45 € de l’heure.",
+    a: "Vous me l’envoyez et je m’en occupe. Le suivi mensuel à 39 €, facultatif, comprend deux modifications par mois, de 30 minutes au plus chacune, faites sous 5 jours ouvrés. Sans suivi, je facture 45 € de l’heure.",
   },
   {
     q: "Le site est-il vraiment à moi ?",

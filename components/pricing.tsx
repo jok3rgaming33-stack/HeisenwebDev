@@ -10,6 +10,16 @@ const TERMS = [
   "Tout ajout est chiffré à part, avant d’être réalisé",
 ];
 
+/** À garder identique au modèle de devis, partie « Suivi mensuel ». */
+const FOLLOW_UP = [
+  { name: "Une modification, c’est quoi ?", text: "Un seul sujet, envoyé en un seul message. Par exemple : changer vos horaires, remplacer des photos, corriger un prix, ajouter ou retirer un produit." },
+  { name: "Et si c’est plus long que 30 minutes ?", text: "Je vous préviens avant de commencer. Vous utilisez vos deux modifications du mois, ou vous payez le temps en plus à 45 € de l’heure." },
+  { name: "Et si je n’en ai pas besoin ce mois-ci ?", text: "Les modifications non utilisées ne se reportent pas au mois suivant." },
+  { name: "Et si le site a un défaut ?", text: "Si l’erreur vient de moi, je la corrige sans la compter." },
+  { name: "Qu’est-ce qui n’est pas compris ?", text: "Une nouvelle page, une nouvelle fonction, un changement de design, la rédaction de textes ou la saisie d’un catalogue. Ce sont des options, ou un devis à part." },
+  { name: "Comment arrêter ?", text: "Par simple e-mail, à la fin de n’importe quel mois." },
+];
+
 const button =
   "min-h-11 w-full rounded-sm border border-[#e4d7b0]/30 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#e6dcc4] transition-colors hover:border-[#c43c2c] hover:bg-[#c43c2c] hover:text-[#fff6e0]";
 
@@ -103,9 +113,23 @@ export function Pricing() {
           <div className="max-w-2xl">
             <h3 className="text-lg font-semibold text-white">Suivi mensuel, après la mise en ligne</h3>
             <p className="mt-2 text-sm leading-relaxed text-[#b0a687]">
-              Votre site reste à jour et sauvegardé. Vous avez aussi droit à deux demandes de
-              modification par mois : un texte, des photos, un prix, des horaires.
+              Votre site reste à jour et sauvegardé. Chaque mois, vous pouvez me confier deux
+              modifications : un texte, des photos, un prix, des horaires. Je m’en occupe sous 5 jours
+              ouvrés, jusqu’à 30 minutes chacune. Sans engagement.
             </p>
+            <details className="mt-2 text-sm leading-relaxed text-[#b0a687]">
+              <summary className="min-h-11 cursor-pointer content-center font-semibold text-[#e6dcc4] hover:text-white">
+                Ce qui est compris, en détail
+              </summary>
+              <dl className="mt-2 space-y-4 pb-3">
+                {FOLLOW_UP.map((item) => (
+                  <div key={item.name}>
+                    <dt className="font-semibold text-white">{item.name}</dt>
+                    <dd className="mt-0.5">{item.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
             <p className="mt-3 text-sm font-semibold text-[#e4d7b0]">
               Offre de lancement : 3 mois de suivi offerts aux 5 premiers clients.
             </p>
