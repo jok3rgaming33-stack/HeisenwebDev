@@ -198,6 +198,10 @@ export default function AutomatisationPage() {
             </div>
             <div className="mt-12 grid gap-x-14 gap-y-10 border-t border-[#e4d7b0]/15 pt-10 sm:grid-cols-2">
               <div>
+                <figure className="mb-6">
+                  <img src="/images/cbd-h24-machine.webp" width={960} height={592} alt="Fiche d’un distributeur : en ligne, dernières distributions, stock par produit et boutons pour le relancer à distance" loading="lazy" className="block h-auto w-full border border-[#e4d7b0]/20" />
+                  <figcaption className="mt-2 text-sm text-[#b0a687]">La fiche d’une machine, avec des données fictives</figcaption>
+                </figure>
                 <h3 className="text-xl font-semibold text-white">CBD H24 : un distributeur qui se gère à distance</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#c4b896]">
                   Le stock se met à jour à chaque vente, une alerte part quand il baisse, et le boîtier se redémarre
@@ -208,6 +212,10 @@ export default function AutomatisationPage() {
                 </Link>
               </div>
               <div>
+                <figure className="mb-6">
+                  <img src="/images/aperomaison-tournee.webp" width={1136} height={679} alt="Carte de Bordeaux avec six livraisons numérotées, le trajet tracé sur les routes, la distance et la durée" loading="lazy" className="block h-auto w-full border border-[#e4d7b0]/20" />
+                  <figcaption className="mt-2 text-sm text-[#b0a687]">Six commandes fictives, carte © OpenStreetMap</figcaption>
+                </figure>
                 <h3 className="text-xl font-semibold text-white">ApéroMaison : la tournée qui se trace seule</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#c4b896]">
                   Dans cette démonstration, les adresses du jour sont placées sur une carte et l’ordre des livraisons
