@@ -41,7 +41,7 @@ export function SiteFooter() {
             </Link>
             <InstallButton className="min-h-9 hover:text-white" />
           </div>
-          <p className="text-center text-xs text-[#8d8468] sm:text-right">Applications web sur mesure · Bordeaux et Nouvelle-Aquitaine</p>
+          <p className="text-center text-xs text-[#8d8468] sm:text-right">Applications web sur mesure · Bordeaux et toute la France</p>
         </div>
       </div>
     </footer>

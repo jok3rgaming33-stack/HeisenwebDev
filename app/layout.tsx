@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: "Applications web sur mesure à Bordeaux | HeisenWeb",
   description:
-    "Création d'applications web sur mesure à Bordeaux et en Nouvelle-Aquitaine : boutiques en ligne, click and collect, back-offices et distributeurs connectés.",
+    "Applications web sur mesure à Bordeaux et partout en France : boutiques en ligne, click and collect, outils métier. Distributeurs connectés en Nouvelle-Aquitaine.",
   robots: { index: true, follow: true },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "HeisenWeb, applications web sur mesure à Bordeaux",
-    description: "Boutiques en ligne, click and collect, back-offices et distributeurs connectés, à Bordeaux et en Nouvelle-Aquitaine.",
+    description: "Boutiques en ligne, click and collect et outils métier, à Bordeaux et partout en France. Distributeurs connectés en Nouvelle-Aquitaine.",
     url: "/",
     siteName: "HeisenWeb",
     type: "website",

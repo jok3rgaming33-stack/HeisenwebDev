@@ -611,8 +611,8 @@ export default function Home() {
               </p>
 
               <h1 className="mt-6 max-w-2xl text-balance text-2xl font-semibold leading-snug text-[#f4ead0] sm:text-3xl">
-                Applications web et outils sur mesure, à Bordeaux et en{" "}
-                <span className="whitespace-nowrap">Nouvelle-Aquitaine</span>
+                Applications web et outils sur mesure, à Bordeaux et{" "}
+                <span className="whitespace-nowrap">partout en France</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#c4b896] sm:text-lg">
                 Une boutique en ligne qui trace ses tournées de livraison. Un distributeur piloté depuis un
@@ -678,8 +678,9 @@ export default function Home() {
                 <p>
                   Je suis développeur full-stack. On m&apos;appelle quand un projet a besoin
                   d&apos;être conçu, construit et mis en ligne sans multiplier les prestataires —
-                  design d&apos;interface, logique métier, admin, déploiement. J&apos;interviens à
-                  Bordeaux et dans toute la Nouvelle-Aquitaine.
+                  design d&apos;interface, logique métier, admin, déploiement. Basé en Gironde, je
+                  travaille à distance, partout en France. Pour un projet lié à une machine, comme un
+                  distributeur, je me déplace à Bordeaux et en Nouvelle-Aquitaine.
                 </p>
                 <p>
                   Mon terrain : des produits qui doivent vraiment tourner au quotidien (commandes,

@@ -58,7 +58,7 @@ export function Pricing() {
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#c4b896]">
           Des prix de départ pour situer votre budget. Le montant exact dépend de votre projet : il est
-          fixé dans un devis gratuit, avant de commencer.
+          fixé dans un devis gratuit, avant de commencer. Je travaille à distance, partout en France.
         </p>
 
         <div className="mt-10 grid gap-px border border-[#e4d7b0]/30 bg-[#e4d7b0]/30 md:grid-cols-2">

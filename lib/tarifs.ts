@@ -79,7 +79,7 @@ export const OPTION_GROUPS: { name: string; options: Option[] }[] = [
       { id: "comptes", name: "Comptes clients", detail: "Inscription et historique, déjà compris dans l’application sur mesure", price: 350, includedIn: ["application"] },
       { id: "pdf", name: "Documents PDF", detail: "Un modèle de bon ou de récapitulatif, créé automatiquement", price: 250 },
       { id: "tableau", name: "Tableau de bord", detail: "Chiffres clés par période et export vers Excel", price: 290 },
-      { id: "machine", name: "Machine ou terminal connecté", detail: "Distributeur, terminal de paiement ou autre matériel", price: null },
+      { id: "machine", name: "Machine ou terminal connecté", detail: "Distributeur ou autre matériel, en Nouvelle-Aquitaine", price: null },
     ],
   },
   {

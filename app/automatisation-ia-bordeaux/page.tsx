@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OpenChatButton } from "@/components/open-chat-button";
+import { REMOTE_FAQ, ServiceArea, ServiceData } from "@/components/service-area";
 import { SiteFooter, SiteHeader } from "@/components/site-frame";
 import { HashLink } from "@/components/site-nav";
 import { euros, OPTION_GROUPS } from "@/lib/tarifs";
@@ -77,6 +78,7 @@ const FAQ = [
     q: "Par quoi commencer\u00a0?",
     a: "Par une seule tâche, courte et répétée souvent. Si elle vous fait gagner du temps, on passe à la suivante. Si l’automatiser ne vaut pas le coup, je vous le dis.",
   },
+  REMOTE_FAQ,
 ];
 
 const h2 = "font-display text-2xl font-bold tracking-tight text-white sm:text-3xl";
@@ -88,6 +90,7 @@ const textLink = "mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-se
 export default function AutomatisationPage() {
   return (
     <>
+      <ServiceData name="Automatisation et IA pour petites entreprises" path={PATH} />
       <div className="mesh" aria-hidden="true" />
       <div className="relative z-10 min-h-screen text-[#e6dcc4]">
         <SiteHeader />
@@ -104,6 +107,7 @@ export default function AutomatisationPage() {
             Recopier, relancer, trier, répondre aux mêmes questions : une partie peut se faire sans vous.
             Je construis l’outil qui s’en charge, à partir de {START}.
           </p>
+          <ServiceArea />
           <OpenChatButton option="tache" className={`${redButton} mt-8`}>
             Demander un devis gratuit
           </OpenChatButton>
@@ -211,8 +215,9 @@ export default function AutomatisationPage() {
             <h2 className={h2}>Quelle tâche vous fait perdre du temps&nbsp;?</h2>
             <p className={body}>
               Décrivez-la en deux phrases : ce que vous faites, avec quels outils, et combien de fois par semaine. Je
-              vous dis franchement si elle vaut la peine d’être automatisée. J’interviens à Bordeaux, en Gironde et
-              dans toute la Nouvelle-Aquitaine.
+              vous dis franchement si elle vaut la peine d’être automatisée. Je suis basé en
+              Gironde et je travaille à distance, partout en France. Pour relier une
+              machine ou un distributeur, je me déplace en Nouvelle-Aquitaine.
             </p>
             <OpenChatButton option="tache" className={`${redButton} mt-6`}>
               Décrire ma tâche

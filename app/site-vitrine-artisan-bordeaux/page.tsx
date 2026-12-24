@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OpenChatButton } from "@/components/open-chat-button";
 import { OpenOptionsButton } from "@/components/open-options-button";
+import { REMOTE_FAQ, ServiceArea, ServiceData } from "@/components/service-area";
 import { SiteFooter, SiteHeader } from "@/components/site-frame";
 import { HashLink } from "@/components/site-nav";
 import { euros, OFFERS, OPTION_GROUPS } from "@/lib/tarifs";
@@ -87,6 +88,7 @@ const FAQ = [
     q: "Combien de temps faut-il ?",
     a: "La date de livraison est écrite dans le devis. Elle dépend surtout du moment où je reçois vos textes et vos photos.",
   },
+  REMOTE_FAQ,
 ];
 
 const h2 = "font-display text-2xl font-bold tracking-tight text-white sm:text-3xl";
@@ -97,6 +99,7 @@ const redButton =
 export default function SiteVitrineArtisanPage() {
   return (
     <>
+      <ServiceData name="Site vitrine pour artisan" path={PATH} />
       <div className="mesh" aria-hidden="true" />
       <div className="relative z-10 min-h-screen text-[#e6dcc4]">
         <SiteHeader />
@@ -113,6 +116,7 @@ export default function SiteVitrineArtisanPage() {
             Vos clients vous trouvent, voient votre travail et vous appellent. Je crée votre site à vos
             couleurs, à partir de {PRICE}.
           </p>
+          <ServiceArea />
           <OpenChatButton offer={offer.id} className={`${redButton} mt-8`}>
             Demander un devis gratuit
           </OpenChatButton>
@@ -232,7 +236,8 @@ export default function SiteVitrineArtisanPage() {
             <h2 className={h2}>Parlons de votre métier</h2>
             <p className={body}>
               Dites-moi ce que vous faites, où vous intervenez et si vous avez déjà un logo ou des photos.
-              J’interviens à Bordeaux, en Gironde et dans toute la Nouvelle-Aquitaine.
+              Je suis basé en
+              Gironde et je travaille à distance, partout en France.
             </p>
             <OpenChatButton offer={offer.id} className={`${redButton} mt-6`}>
               Demander un devis gratuit

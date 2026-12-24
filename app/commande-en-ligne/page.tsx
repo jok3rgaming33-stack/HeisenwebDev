@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { OpenChatButton } from "@/components/open-chat-button";
 import { OpenOptionsButton } from "@/components/open-options-button";
+import { REMOTE_FAQ, ServiceArea, ServiceData } from "@/components/service-area";
 import { SiteFooter, SiteHeader } from "@/components/site-frame";
 import { HashLink } from "@/components/site-nav";
 import { euros, OFFERS, OPTION_GROUPS } from "@/lib/tarifs";
@@ -67,6 +68,7 @@ const FAQ = [
     q: "Que reste-t-il à payer ensuite ?",
     a: "Votre nom de domaine et votre hébergement, réglés directement à leurs fournisseurs. Le suivi mensuel à 39 € est facultatif et sans engagement : mises à jour, sauvegardes et deux petites modifications par mois.",
   },
+  REMOTE_FAQ,
 ];
 
 const h2 = "font-display text-2xl font-bold tracking-tight text-white sm:text-3xl";
@@ -78,6 +80,7 @@ const siteLink = "mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-se
 export default function CommandeEnLignePage() {
   return (
     <>
+      <ServiceData name="Commande en ligne et retrait" path={PATH} />
       <div className="mesh" aria-hidden="true" />
       <div className="relative z-10 min-h-screen text-[#e6dcc4]">
         <SiteHeader />
@@ -94,6 +97,7 @@ export default function CommandeEnLignePage() {
             Vos clients choisissent sur leur téléphone, vous préparez à l’avance, ils passent récupérer.
             Je crée votre site de commande à vos couleurs, à partir de {PRICE}.
           </p>
+          <ServiceArea />
           <OpenChatButton offer={offer.id} className={`${redButton} mt-8`}>
             Demander un devis gratuit
           </OpenChatButton>
@@ -220,7 +224,8 @@ export default function CommandeEnLignePage() {
             <h2 className={h2}>Parlons de votre commerce</h2>
             <p className={body}>
               Dites-moi ce que vous vendez, combien de produits vous avez et comment vous prenez vos commandes
-              aujourd’hui. J’interviens à Bordeaux, en Gironde et dans toute la Nouvelle-Aquitaine.
+              aujourd’hui. Je suis basé en
+              Gironde et je travaille à distance, partout en France.
             </p>
             <OpenChatButton offer={offer.id} className={`${redButton} mt-6`}>
               Demander un devis gratuit

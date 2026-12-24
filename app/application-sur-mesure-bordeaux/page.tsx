@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OpenChatButton } from "@/components/open-chat-button";
 import { OpenOptionsButton } from "@/components/open-options-button";
+import { REMOTE_FAQ, ServiceArea, ServiceData } from "@/components/service-area";
 import { SiteFooter, SiteHeader } from "@/components/site-frame";
 import { HashLink } from "@/components/site-nav";
 import { euros, OFFERS, OPTION_GROUPS } from "@/lib/tarifs";
@@ -65,7 +66,7 @@ const INCLUDED = [
 const PRICE_FACTORS = [
   { name: "Le nombre de fonctions", text: "Au-delà de cinq, chacune est chiffrée à part." },
   { name: "La reprise de vos données", text: "Des fichiers Excel propres se reprennent vite. Dix ans de tableaux différents, beaucoup moins." },
-  { name: "Les liaisons avec d’autres outils", text: "Un logiciel de caisse, un agenda, une machine : je vérifie avant le devis que c’est possible." },
+  { name: "Les liaisons avec d’autres outils", text: "Un logiciel de caisse, un agenda : je vérifie avant le devis que c’est possible. Pour une machine, je me déplace en Nouvelle-Aquitaine." },
 ];
 
 const USEFUL = ["tableau", "pdf", "installable", "formation"];
@@ -100,6 +101,7 @@ const FAQ = [
     q: "Combien de temps faut-il\u00a0?",
     a: "Les dates de chaque étape sont écrites dans le devis. Elles dépendent des fonctions choisies et du temps que vous mettez à valider les écrans.",
   },
+  REMOTE_FAQ,
 ];
 
 const h2 = "font-display text-2xl font-bold tracking-tight text-white sm:text-3xl";
@@ -111,6 +113,7 @@ const textLink = "mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-se
 export default function ApplicationSurMesurePage() {
   return (
     <>
+      <ServiceData name="Application sur mesure" path={PATH} />
       <div className="mesh" aria-hidden="true" />
       <div className="relative z-10 min-h-screen text-[#e6dcc4]">
         <SiteHeader />
@@ -127,6 +130,7 @@ export default function ApplicationSurMesurePage() {
             Un seul outil à la place des tableaux, des messages et des bouts de papier. Vous validez les écrans
             avant le développement et vous payez par étapes, à partir de {PRICE}.
           </p>
+          <ServiceArea />
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
             <OpenChatButton offer={offer.id} className={redButton}>
               Demander un devis gratuit
@@ -273,8 +277,8 @@ export default function ApplicationSurMesurePage() {
             <h2 className={h2}>Racontez-moi une journée de travail</h2>
             <p className={body}>
               Dites-moi ce que vous faites à la main aujourd’hui, avec quels outils, et combien de personnes sont
-              concernées. Je vous réponds franchement sur ce qui est faisable. J’interviens à Bordeaux, en Gironde et
-              dans toute la Nouvelle-Aquitaine.
+              concernées. Je vous réponds franchement sur ce qui est faisable. Je suis basé en
+              Gironde et je travaille à distance, partout en France.
             </p>
             <OpenChatButton offer={offer.id} className={`${redButton} mt-6`}>
               Demander un devis gratuit
