@@ -178,6 +178,24 @@ export default function AutomatisationPage() {
                 <figcaption className="mt-2 text-sm text-[#b0a687]">Avant à gauche, après à droite</figcaption>
               </figure>
             </div>
+            <div className="mt-12 grid gap-10 border-t border-[#e4d7b0]/15 pt-10 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
+              <div>
+                <h3 className="text-xl font-semibold text-white">Wild Ohm : une série de morceaux prête d’un coup</h3>
+                <p className="mt-3 text-base leading-relaxed text-[#c4b896]">
+                  Avant de sortir un morceau, il faut régler son équilibre et son volume : c’est le mastering. J’ai
+                  créé cet outil pour mes propres titres. Il mesure chacun d’eux, propose une correction adaptée, puis
+                  exporte toute la série avec les titres et la pochette.
+                </p>
+                <p className="mt-3 text-base leading-relaxed text-[#c4b896]">
+                  Je compare l’avant et l’après à l’oreille, et l’original n’est jamais modifié. Ici, pas besoin d’IA :
+                  des mesures et des règles précises suffisent. Tout se passe sur l’ordinateur, sans abonnement.
+                </p>
+              </div>
+              <figure>
+                <img src="/images/wild-ohm-mastering.webp" width={1440} height={790} alt="Outil de mastering Wild Ohm : diagnostic d’un morceau, forme d’onde avant et après, choix de l’intensité et de la couleur du son" loading="lazy" className="block h-auto w-full border border-[#e4d7b0]/20" />
+                <figcaption className="mt-2 text-sm text-[#b0a687]">En bleu l’original, en doré la correction</figcaption>
+              </figure>
+            </div>
             <div className="mt-12 grid gap-x-14 gap-y-10 border-t border-[#e4d7b0]/15 pt-10 sm:grid-cols-2">
               <div>
                 <h3 className="text-xl font-semibold text-white">CBD H24 : un distributeur qui se gère à distance</h3>
