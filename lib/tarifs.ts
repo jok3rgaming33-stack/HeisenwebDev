@@ -17,6 +17,7 @@ export const OFFERS: {
     price: 790,
     audience: "Pour les artisans et les indépendants qui veulent être trouvés et contactés.",
     items: ["1 à 3 pages, adaptées au téléphone", "Formulaire de contact", "Mise en ligne sur votre nom de domaine"],
+    page: "/site-vitrine-artisan-bordeaux",
   },
   {
     id: "commande",
