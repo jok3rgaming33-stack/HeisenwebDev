@@ -5,6 +5,21 @@ import { euros, OFFERS, OPTION_GROUPS } from "@/lib/tarifs";
 
 const automation = OPTION_GROUPS.flatMap((group) => group.options).find((option) => option.id === "tache")!;
 
+type Card = { name: string; price: number; audience: string; items: string[]; page?: string; offer?: string; option?: string };
+
+/** Les quatre offres affichées au même niveau. L'IA s'appuie sur les options « Automatisation et IA » de lib/tarifs. */
+const CARDS: Card[] = [
+  ...OFFERS.map((offer) => ({ ...offer, offer: offer.id })),
+  {
+    name: "Automatisation et IA",
+    price: automation.price!,
+    audience: "Pour gagner du temps sur les tâches répétitives, avec ou sans nouveau site.",
+    items: ["Une tâche qui se fait toute seule", "Un assistant IA qui répond à vos visiteurs", "Un outil IA conçu pour votre métier"],
+    page: "/automatisation-ia-bordeaux",
+    option: automation.id,
+  },
+];
+
 const TERMS = [
   "Devis écrit et prix fixé avant de commencer",
   "Deux séries de corrections comprises",
@@ -46,8 +61,8 @@ export function Pricing() {
           fixé dans un devis gratuit, avant de commencer.
         </p>
 
-        <div className="mt-10 grid gap-px border border-[#e4d7b0]/30 bg-[#e4d7b0]/30 lg:grid-cols-3">
-          {OFFERS.map((offer) => (
+        <div className="mt-10 grid gap-px border border-[#e4d7b0]/30 bg-[#e4d7b0]/30 md:grid-cols-2">
+          {CARDS.map((offer) => (
             <article key={offer.name} className="flex flex-col bg-[#0b0c09] p-6 sm:p-8">
               <h3 className="text-lg font-semibold text-white">{offer.name}</h3>
               <p className="mt-4">
@@ -77,7 +92,7 @@ export function Pricing() {
                 </div>
               </div>
               <div>
-                <OpenChatButton offer={offer.id} className={button}>
+                <OpenChatButton offer={offer.offer} option={offer.option} className={button}>
                   Demander un devis<span className="sr-only"> : {offer.name}</span>
                 </OpenChatButton>
               </div>
@@ -97,22 +112,6 @@ export function Pricing() {
         </div>
 
         <div className={`${panel} mt-6`}>
-          <div className="max-w-2xl">
-            <h3 className="text-lg font-semibold text-white">Automatisation et IA, avec ou sans nouveau site</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#b0a687]">
-              Une tâche répétitive qui se fait toute seule, un assistant qui répond à vos visiteurs, ou un outil
-              conçu pour votre métier. À partir de {euros(automation.price!)}.
-            </p>
-          </div>
-          <Link
-            href="/automatisation-ia-bordeaux"
-            className={`${redButton} inline-flex shrink-0 items-center justify-center text-center text-[#fff6e0]! sm:w-56`}
-          >
-            Voir les exemples
-          </Link>
-        </div>
-
-        <div className={`${panel} mt-4`}>
           <div className="max-w-2xl">
             <h3 className="text-lg font-semibold text-white">Suivi personnalisé de votre projet, compris dans chaque offre</h3>
             <p className="mt-2 text-sm leading-relaxed text-[#b0a687]">
