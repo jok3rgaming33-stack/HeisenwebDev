@@ -48,7 +48,7 @@ function readSelection(value: unknown) {
       (line) =>
         `- ${line.name}${line.unit ? ` × ${line.quantity} (${line.unit})` : ""} : ${line.price === null ? "sur étude" : euros(line.price)}`,
     ),
-    `Total estimé : ${euros(quote.total)}${quote.onStudy ? " + matériel sur étude" : ""}`,
+    `Total estimé : ${euros(quote.total)}${quote.onStudy ? " + une partie sur étude" : ""}`,
   ].join("\n");
   return { label, details };
 }

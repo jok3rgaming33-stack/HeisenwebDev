@@ -103,7 +103,7 @@ export function QuoteBox({
       <div aria-live="polite" className="flex justify-between gap-4 border-t border-[#e4d7b0]/15 pt-2.5 font-semibold text-[#f4ead0]">
         <span>
           Total estimé
-          {quote.onStudy && <span className="block text-xs font-normal text-[#b0a687]">+ matériel sur étude</span>}
+          {quote.onStudy && <span className="block text-xs font-normal text-[#b0a687]">+ une partie sur étude</span>}
         </span>
         <span className="shrink-0">{euros(quote.total)}</span>
       </div>

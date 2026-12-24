@@ -82,6 +82,14 @@ export const OPTION_GROUPS: { name: string; options: Option[] }[] = [
     ],
   },
   {
+    name: "Automatisation et IA",
+    options: [
+      { id: "tache", name: "Tâche automatisée", detail: "Une suite d’actions entre deux outils au plus, avec un e-mail en cas d’échec", price: 350, unit: "par tâche" },
+      { id: "assistant", name: "Assistant IA sur le site", detail: "Répond à partir de vos informations et vous transmet le reste, hors consommation du service d’IA", price: 490 },
+      { id: "outilia", name: "Outil IA sur mesure", detail: "Lecture de documents, tri d’e-mails ou de photos", price: null },
+    ],
+  },
+  {
     name: "Accompagnement",
     options: [
       { id: "formation", name: "Prise en main", detail: "Une heure en visio, avec un guide écrit", price: 60 },

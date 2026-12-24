@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { OpenChatButton } from "@/components/open-chat-button";
 import { OpenOptionsButton } from "@/components/open-options-button";
-import { euros, OFFERS } from "@/lib/tarifs";
+import { euros, OFFERS, OPTION_GROUPS } from "@/lib/tarifs";
+
+const automation = OPTION_GROUPS.flatMap((group) => group.options).find((option) => option.id === "tache")!;
 
 const TERMS = [
   "Devis écrit et prix fixé avant de commencer",
@@ -15,6 +17,7 @@ const FOLLOW_UP = [
   { name: "Une modification, c’est quoi ?", text: "Un seul sujet, envoyé en un seul message. Par exemple : changer vos horaires, remplacer des photos, corriger un prix, ajouter ou retirer un produit." },
   { name: "Et si c’est plus long que 30 minutes ?", text: "Je vous préviens avant de commencer. Vous utilisez vos deux modifications du mois, ou vous payez le temps en plus à 45 € de l’heure." },
   { name: "Et si je n’en ai pas besoin ce mois-ci ?", text: "Les modifications non utilisées ne se reportent pas au mois suivant." },
+  { name: "À quel rythme mon site est-il sauvegardé ?", text: "Une fois par mois pour un site vitrine, une fois par semaine pour un site de commande ou une application. Les copies sont chiffrées et gardées 3 mois." },
   { name: "Et si le site a un défaut ?", text: "Si l’erreur vient de moi, je la corrige sans la compter." },
   { name: "Qu’est-ce qui n’est pas compris ?", text: "Une nouvelle page, une nouvelle fonction, un changement de design, la rédaction de textes ou la saisie d’un catalogue. Ce sont des options, ou un devis à part." },
   { name: "Comment arrêter ?", text: "Par simple e-mail, à la fin de n’importe quel mois." },
@@ -94,6 +97,22 @@ export function Pricing() {
         </div>
 
         <div className={`${panel} mt-6`}>
+          <div className="max-w-2xl">
+            <h3 className="text-lg font-semibold text-white">Automatisation et IA, avec ou sans nouveau site</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#b0a687]">
+              Une tâche répétitive qui se fait toute seule, un assistant qui répond à vos visiteurs, ou un outil
+              conçu pour votre métier. À partir de {euros(automation.price!)}.
+            </p>
+          </div>
+          <Link
+            href="/automatisation-ia-bordeaux"
+            className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-sm border border-[#e4d7b0]/30 px-5 py-3 text-center text-xs font-bold uppercase tracking-[0.14em] transition-colors hover:border-[#e4d7b0]/60 hover:text-white sm:w-56"
+          >
+            Voir les exemples
+          </Link>
+        </div>
+
+        <div className={`${panel} mt-4`}>
           <div className="max-w-2xl">
             <h3 className="text-lg font-semibold text-white">Suivi personnalisé de votre projet, compris dans chaque offre</h3>
             <p className="mt-2 text-sm leading-relaxed text-[#b0a687]">

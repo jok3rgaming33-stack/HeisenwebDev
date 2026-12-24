@@ -171,7 +171,7 @@ export function OptionsDialog({
             <p className="font-display text-2xl font-bold text-[#e4d7b0]">
               {euros(summary.total)}
               {summary.onStudy && (
-                <span className="font-sans text-sm font-normal text-[#b0a687]"> + matériel sur étude</span>
+                <span className="font-sans text-sm font-normal text-[#b0a687]"> + une partie sur étude</span>
               )}
             </p>
             <p className="text-xs text-[#b0a687]">Estimation : le prix exact est fixé dans le devis.</p>

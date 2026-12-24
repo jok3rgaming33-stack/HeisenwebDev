@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ContactForm } from "@/components/contact-form";
 import { OptionsDialog } from "@/components/options-dialog";
 import { MobileMenu } from "@/components/site-nav";
-import { EMPTY_SELECTION, type Selection } from "@/lib/tarifs";
+import { EMPTY_SELECTION, withQuantity, type Selection } from "@/lib/tarifs";
 
 const CONTACT_EMAIL = "contact@heisenweb.fr";
 
@@ -51,9 +51,10 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const openChat = useCallback((offer?: string) => {
-    // Avec une offre : on garde les options déjà cochées. Sans offre : on oublie une offre restée sans option.
+  const openChat = useCallback((offer?: string, option?: string) => {
+    // Avec une offre ou une option : on garde les options déjà cochées. Sans rien : on oublie une offre restée sans option.
     setSelection((current) => {
+      if (option) return withQuantity(offer ? { ...current, offer } : current, option, Math.max(current.options[option] ?? 0, 1));
       if (offer) return { ...current, offer };
       return Object.keys(current.options).length > 0 ? current : EMPTY_SELECTION;
     });
@@ -64,7 +65,8 @@ export function SiteInteractive({ children }: { children: React.ReactNode }) {
   // Expose openChat via custom event so server page links can open modal
   useEffect(() => {
     const onOpen = (e: Event) => {
-      openChat((e as CustomEvent<{ offer?: string } | null>).detail?.offer);
+      const detail = (e as CustomEvent<{ offer?: string; option?: string } | null>).detail;
+      openChat(detail?.offer, detail?.option);
     };
     const onOptions = () => setOptionsOpen(true);
     window.addEventListener("heisenweb:open-chat", onOpen);

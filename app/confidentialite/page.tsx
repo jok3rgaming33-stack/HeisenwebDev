@@ -47,6 +47,13 @@ export default function ConfidentialitePage() {
         </section>
 
         <section>
+          <h2 className={h2}>Les copies de sauvegarde</h2>
+          <p className={p}>
+            Pour pouvoir remettre l’espace client en état après un incident, j’en garde des copies chiffrées, que je suis seul à pouvoir ouvrir. Elles sont supprimées au bout de 3 mois. Une donnée effacée de l’espace client disparaît donc aussi des copies dans ce délai.
+          </p>
+        </section>
+
+        <section>
           <h2 className={h2}>La démonstration</h2>
           <p className={p}>Les fichiers et les textes que vous y essayez restent sur votre appareil. Rien n’est envoyé.</p>
         </section>
@@ -74,7 +81,7 @@ export default function ConfidentialitePage() {
           </p>
         </section>
       </div>
-      <p className="mt-12 text-sm text-[#b0a687]">Dernière mise à jour : 22 décembre 2026</p>
+      <p className="mt-12 text-sm text-[#b0a687]">Dernière mise à jour : 24 décembre 2026</p>
     </EspaceShell>
   );
 }
