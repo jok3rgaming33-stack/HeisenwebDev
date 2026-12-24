@@ -2,7 +2,15 @@
  * Offres, options et prix du site : tout se modifie ici.
  * À garder identique au modèle de devis. Sert à la page, au calcul du total et à l'e-mail reçu.
  */
-export const OFFERS = [
+export const OFFERS: {
+  id: string;
+  name: string;
+  price: number;
+  audience: string;
+  items: string[];
+  /** Page qui détaille l'offre. */
+  page?: string;
+}[] = [
   {
     id: "vitrine",
     name: "Site vitrine",
@@ -16,6 +24,7 @@ export const OFFERS = [
     price: 1900,
     audience: "Pour les commerces et les producteurs qui veulent vendre ou préparer à l’avance.",
     items: ["Catalogue et panier", "Retrait sur place ou livraison", "Espace de gestion des produits et des commandes"],
+    page: "/commande-en-ligne",
   },
   {
     id: "application",

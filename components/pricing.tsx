@@ -47,6 +47,11 @@ export function Pricing() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+              {offer.page && (
+                <Link href={offer.page} className="mt-3 inline-flex min-h-11 items-center self-start text-sm font-semibold underline! underline-offset-4 hover:text-white">
+                  Voir cette offre en détail
+                </Link>
+              )}
               <div className="mb-6 mt-auto pt-6">
                 <div className="border border-[#e4d7b0]/30 bg-[#e4d7b0]/[0.07] px-4 py-3">
                   <p className="flex gap-2.5 text-sm font-semibold text-[#f4ead0]">
