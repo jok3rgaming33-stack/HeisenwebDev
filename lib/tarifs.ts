@@ -33,6 +33,7 @@ export const OFFERS: {
     price: 3500,
     audience: "Pour un outil métier adapté à votre façon de travailler.",
     items: ["Étude de votre besoin", "Écrans validés avec vous avant le développement", "Comptes et accès selon les rôles"],
+    page: "/application-sur-mesure-bordeaux",
   },
 ];
 
