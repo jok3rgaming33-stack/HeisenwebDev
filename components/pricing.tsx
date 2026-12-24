@@ -106,7 +106,7 @@ export function Pricing() {
           </div>
           <Link
             href="/automatisation-ia-bordeaux"
-            className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-sm border border-[#e4d7b0]/30 px-5 py-3 text-center text-xs font-bold uppercase tracking-[0.14em] transition-colors hover:border-[#e4d7b0]/60 hover:text-white sm:w-56"
+            className={`${redButton} inline-flex shrink-0 items-center justify-center text-center text-[#fff6e0]! sm:w-56`}
           >
             Voir les exemples
           </Link>
