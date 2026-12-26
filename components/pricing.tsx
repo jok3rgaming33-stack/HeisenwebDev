@@ -51,7 +51,7 @@ const panel =
 
 export function Pricing() {
   return (
-    <section id="tarifs" className="scroll-mt-24 border-t border-white/[0.06] px-5 py-20 sm:px-8 sm:py-28">
+    <section id="tarifs" className="scroll-mt-24 border-t border-white/[0.06] px-5 py-12 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Tarifs
@@ -61,16 +61,16 @@ export function Pricing() {
           fixé dans un devis gratuit, avant de commencer. Je travaille à distance, partout en France.
         </p>
 
-        <div className="mt-10 grid gap-px border border-[#e4d7b0]/30 bg-[#e4d7b0]/30 md:grid-cols-2">
+        <div className="mt-6 grid gap-px sm:mt-10 border border-[#e4d7b0]/30 bg-[#e4d7b0]/30 md:grid-cols-2">
           {CARDS.map((offer) => (
-            <article key={offer.name} className="flex flex-col bg-[#0b0c09] p-6 sm:p-8">
+            <article key={offer.name} className="flex flex-col bg-[#0b0c09] p-5 sm:p-8">
               <h3 className="text-lg font-semibold text-white">{offer.name}</h3>
-              <p className="mt-4">
-                <span className="block text-sm text-[#b0a687]">à partir de</span>
-                <span className="font-display text-4xl font-bold text-[#e4d7b0]">{euros(offer.price)}</span>
+              <p className="mt-2 sm:mt-4">
+                <span className="mr-2 sm:mr-0 sm:block text-sm text-[#b0a687]">à partir de</span>
+                <span className="font-display text-3xl font-bold text-[#e4d7b0] sm:text-4xl">{euros(offer.price)}</span>
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-[#b0a687]">{offer.audience}</p>
-              <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#d6cba9] marker:text-[#c43c2c]">
+              <p className="mt-2 text-sm leading-relaxed text-[#b0a687] sm:mt-4">{offer.audience}</p>
+              <ul className="mt-3 list-disc space-y-1 pl-5 sm:mt-5 sm:space-y-2 text-sm leading-relaxed text-[#d6cba9] marker:text-[#c43c2c]">
                 {offer.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -80,13 +80,13 @@ export function Pricing() {
                   Voir cette offre en détail
                 </Link>
               )}
-              <div className="mb-6 mt-auto pt-6">
-                <div className="border border-[#e4d7b0]/30 bg-[#e4d7b0]/[0.07] px-4 py-3">
+              <div className="mb-4 mt-auto pt-2 sm:mb-6 sm:pt-6">
+                <div className="border-[#e4d7b0]/30 sm:border sm:bg-[#e4d7b0]/[0.07] sm:px-4 sm:py-3">
                   <p className="flex gap-2.5 text-sm font-semibold text-[#f4ead0]">
                     <span aria-hidden="true" className="text-[#c8c48a]">✓</span>
                     Suivi personnalisé de votre projet, compris
                   </p>
-                  <p className="mt-1 pl-6 text-sm leading-relaxed text-[#c4b896]">
+                  <p className="mt-1 pl-6 text-sm leading-relaxed text-[#c4b896] max-sm:hidden">
                     Un espace en ligne pour voir l’avancement et valider chaque étape.
                   </p>
                 </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HashLink } from "@/components/site-nav";
 import { BrandWordmark } from "@/components/brand-mark";
 import { SiteFooter, SiteHeader } from "@/components/site-frame";
+import { FoldCard, FoldMore } from "@/components/phone-fold";
 import { Pricing } from "@/components/pricing";
 
 const CONTACT_EMAIL = "contact@heisenweb.fr";
@@ -521,11 +522,14 @@ const STEPS = [
   { n: "04", title: "Mise en ligne", text: "Mise en ligne, vérifications, corrections rapides. Vous repartez avec un outil qui tourne." },
 ];
 
+/** Partie d’une carte masquée sur téléphone tant que « Voir ce projet » n’est pas touché (voir components/phone-fold). */
+const FOLDED = "max-sm:group-data-[open=false]/fold:hidden";
+
 function Story({ story }: { story: { label: string; text: string }[] }) {
   return (
-    <dl className="mt-6 space-y-4 first:mt-0">
-      {story.map((part) => (
-        <div key={part.label}>
+    <dl className="mt-6 space-y-4 first:mt-0 max-sm:mt-4!">
+      {story.map((part, i) => (
+        <div key={part.label} className={i > 0 ? FOLDED : undefined}>
           <dt className="text-sm font-semibold text-[#e4d7b0]">{part.label}</dt>
           <dd className="mt-0.5 text-base leading-relaxed text-[#c4b896]">{part.text}</dd>
         </div>
@@ -627,7 +631,13 @@ export default function Home() {
                 >
                   Voir les réalisations
                 </HashLink>
-                <OpenChatButton className="rounded-sm border border-[#e4d7b0]/25 bg-transparent px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#e6dcc4] transition-colors hover:border-[#e4d7b0]/50">
+                <HashLink
+                  href="#tarifs"
+                  className="rounded-sm border border-[#e4d7b0]/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#e6dcc4]! sm:hidden"
+                >
+                  Voir les tarifs
+                </HashLink>
+                <OpenChatButton className="rounded-sm border border-[#e4d7b0]/25 bg-transparent px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#e6dcc4] transition-colors hover:border-[#e4d7b0]/50 max-sm:hidden">
                   Me contacter
                 </OpenChatButton>
               </div>
@@ -662,8 +672,8 @@ export default function Home() {
           </section>
 
           {/* About */}
-          <section className="px-5 py-20 sm:px-8 sm:py-28">
-            <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+          <section className="px-5 py-12 sm:px-8 sm:py-28">
+            <div className="mx-auto grid max-w-6xl gap-6 sm:gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
               <div>
                 <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
                   À propos
@@ -682,7 +692,7 @@ export default function Home() {
                   travaille à distance, partout en France. Pour un projet lié à une machine, comme un
                   distributeur, je me déplace à Bordeaux et en Nouvelle-Aquitaine.
                 </p>
-                <p>
+                <p className="max-sm:hidden">
                   Mon terrain : des produits qui doivent vraiment tourner au quotidien (commandes,
                   clients, staff, paiements). Pas de slides creux : du code, des écrans, et un outil
                   que vous pouvez montrer à vos utilisateurs.
@@ -696,7 +706,7 @@ export default function Home() {
           </section>
 
           {/* Work */}
-          <section id="travail" className="scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+          <section id="travail" className="scroll-mt-24 px-5 pb-12 pt-4 sm:px-8 sm:py-20">
             <div className="mx-auto max-w-6xl">
               <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
                 Réalisations
@@ -705,8 +715,9 @@ export default function Home() {
                 Ce que je construis
               </h2>
 
-              <div className="mt-10 flex flex-col gap-5">
-                {PROJECTS.map((p, i) => {
+              <div className="mt-6 flex flex-col gap-4 sm:mt-10 sm:gap-5">
+                {(() => {
+                  const cards = PROJECTS.map((p, i) => {
                   const featured = i === 0
                   const wide = featured || Boolean(p.images)
                   const total = p.features.reduce((n, g) => n + g.items.length, 0)
@@ -716,29 +727,30 @@ export default function Home() {
                     { label: "Ce que ça change", text: p.change },
                   ]
                   return (
-                    <article
+                    <FoldCard
                       key={p.name}
-                      className="card-shine rounded-sm border border-[#e4d7b0]/20 bg-[#0b0c09] px-5 py-7 sm:px-8 sm:py-9"
+                      name={p.name}
+                      className="card-shine rounded-sm border border-[#e4d7b0]/20 bg-[#0b0c09] p-5 sm:px-8 sm:py-9"
                     >
-                      <div className={wide ? "grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14" : "grid gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-14"}>
+                      <div className={wide ? "grid sm:gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14" : "grid sm:gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-14"}>
                         <header>
                           <p className="text-sm font-semibold" style={{ color: p.accent }}>
                             {p.name}
                           </p>
                           <h3
                             className={`mt-2 text-balance font-display font-bold leading-tight tracking-tight text-white ${
-                              wide ? "text-3xl sm:text-4xl" : "text-2xl sm:text-[1.75rem]"
+                              wide ? "text-2xl sm:text-4xl" : "text-2xl sm:text-[1.75rem]"
                             }`}
                           >
                             {p.title}
                           </h3>
-                          {!wide && <p className="mt-3 text-sm text-[#b0a687]">{p.tag}</p>}
+                          {!wide && <p className="mt-3 text-sm text-[#b0a687] max-sm:hidden">{p.tag}</p>}
                           {wide && <Story story={story} />}
-                          {wide && <ProjectLinks project={p} />}
+                          {wide && <div className={FOLDED}><ProjectLinks project={p} /></div>}
                         </header>
 
                         {featured ? (
-                          <ol className="self-center border-l-2 border-[#c8f54a]/40 pl-6" aria-label="Le trajet d’une commande">
+                          <ol className={`self-center border-l-2 border-[#c8f54a]/40 pl-6 max-sm:mt-8 ${FOLDED}`} aria-label="Le trajet d’une commande">
                             {CHAIN.map((step, n) => (
                               <li key={step.title} className="relative py-3.5">
                                 <span
@@ -753,7 +765,7 @@ export default function Home() {
                             ))}
                           </ol>
                         ) : p.images ? (
-                          <div className="space-y-6 self-center">
+                          <div className={`space-y-6 self-center max-sm:mt-8 ${FOLDED}`}>
                             {p.images.map((image) => (
                               <figure key={image.src}>
                                 <a href={image.src} target="_blank" rel="noopener noreferrer" className="block border border-[#e4d7b0]/20 transition-colors hover:border-[#e4d7b0]/60">
@@ -766,12 +778,12 @@ export default function Home() {
                         ) : (
                           <div>
                             <Story story={story} />
-                            <ProjectLinks project={p} />
+                            <div className={FOLDED}><ProjectLinks project={p} /></div>
                           </div>
                         )}
                       </div>
 
-                      <details className="group mt-6 border-t border-[#e4d7b0]/12">
+                      <details className={`group mt-6 border-t border-[#e4d7b0]/12 ${FOLDED}`}>
                         <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 pt-3 text-sm text-[#b0a687] hover:text-white [&::-webkit-details-marker]:hidden">
                           <span aria-hidden="true" className="transition-transform group-open:rotate-90">
                             ›
@@ -801,9 +813,18 @@ export default function Home() {
                           ))}
                         </div>
                       </details>
-                    </article>
+                    </FoldCard>
                   )
-                })}
+                  })
+                  return (
+                    <>
+                      {cards.slice(0, 3)}
+                      <FoldMore label={`Voir les ${cards.length - 3} autres réalisations`} className="flex flex-col gap-4 sm:gap-5">
+                        {cards.slice(3)}
+                      </FoldMore>
+                    </>
+                  )
+                })()}
               </div>
             </div>
           </section>
@@ -813,18 +834,18 @@ export default function Home() {
           {/* Skills */}
           <section
             id="competences"
-            className="scroll-mt-24 border-t border-white/[0.06] px-5 py-20 sm:px-8 sm:py-28"
+            className="scroll-mt-24 border-t border-white/[0.06] px-5 py-12 sm:px-8 sm:py-28"
           >
             <div className="mx-auto max-w-6xl">
               <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
                 Compétences
               </p>
-              <h2 className="font-display mb-12 max-w-lg text-3xl font-bold tracking-tight text-white sm:mb-16 sm:text-4xl">
+              <h2 className="font-display mb-6 max-w-lg text-3xl font-bold tracking-tight text-white sm:mb-16 sm:text-4xl">
                 Une stack moderne.
                 <span className="text-slate-500"> Des livrables concrets.</span>
               </h2>
 
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <FoldMore label="Voir mes compétences en détail" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {SKILLS.map((block) => (
                   <div
                     key={block.title}
@@ -844,17 +865,17 @@ export default function Home() {
                     </ul>
                   </div>
                 ))}
-              </div>
+              </FoldMore>
             </div>
           </section>
 
           {/* Method */}
-          <section id="methode" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+          <section id="methode" className="scroll-mt-24 px-5 py-12 sm:px-8 sm:py-28">
             <div className="mx-auto max-w-6xl">
               <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c8c48a]">
                 Méthode
               </p>
-              <h2 className="font-display mb-12 text-3xl font-bold tracking-tight text-white sm:mb-16 sm:text-4xl">
+              <h2 className="font-display mb-6 text-3xl font-bold tracking-tight text-white sm:mb-16 sm:text-4xl">
                 Simple. Cadré. Efficace.
               </h2>
 
@@ -862,7 +883,7 @@ export default function Home() {
                 {STEPS.map((step) => (
                   <div
                     key={step.n}
-                    className="bg-[#0b0c09] p-6 transition-colors hover:bg-[#12140f] sm:p-8"
+                    className="bg-[#0b0c09] p-5 transition-colors hover:bg-[#12140f] sm:p-8"
                   >
                     <span className="font-mono text-xs text-[#e25c49]">{step.n}</span>
                     <h3 className="font-display mt-3 text-xl font-bold text-white">{step.title}</h3>
@@ -874,7 +895,7 @@ export default function Home() {
           </section>
 
           {/* Contact CTA */}
-          <section id="contact" className="scroll-mt-24 px-5 pb-24 sm:px-8 sm:pb-32">
+          <section id="contact" className="scroll-mt-24 px-5 pb-16 sm:px-8 sm:pb-32">
             <div className="mx-auto max-w-6xl">
               <div className="relative overflow-hidden rounded-sm border border-[#e4d7b0]/15 bg-[#12140f] px-6 py-14 sm:px-12 sm:py-20">
                 <div
